@@ -240,6 +240,167 @@
         body.dark-mode .btn-confirm-booking { background:#2563eb; color:#fff; box-shadow:0 4px 12px rgba(37,99,235,.35); }
         body.dark-mode .btn-confirm-booking:hover { background:#1d4ed8; }
         body.dark-mode .date-chip.active, body.dark-mode .time-slot.active { background:#2563eb; border-color:#2563eb; color:#fff; }
+        body.dark-mode .filter-chip.active { background: #2563eb; border-color: #2563eb; color: #ffffff; }
+        body.dark-mode .filter-chip:hover { border-color: #3b82f6; }
+
+        /* Button & Toggle Styles for Light & Dark Mode */
+        .btn-calc-submit {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 14px;
+            font-weight: 800;
+            border-radius: 10px;
+            border: none;
+            background: var(--accent-color);
+            color: #ffffff !important;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 14px rgba(39, 174, 96, 0.25);
+        }
+        .btn-calc-submit:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(39, 174, 96, 0.35);
+        }
+        body.dark-mode .btn-calc-submit {
+            background: #2563eb;
+            color: #ffffff !important;
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+        }
+        body.dark-mode .btn-calc-submit:hover {
+            background: #1d4ed8;
+            box-shadow: 0 6px 18px rgba(37, 99, 235, 0.5);
+        }
+
+        .btn-calc-order {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 13.5px;
+            font-weight: 800;
+            border-radius: 10px;
+            border: none;
+            background: #1e293b;
+            color: #ffffff !important;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(30, 41, 59, 0.2);
+        }
+        .btn-calc-order:hover {
+            background: var(--accent-color);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(39, 174, 96, 0.3);
+        }
+        body.dark-mode .btn-calc-order {
+            background: #2563eb;
+            color: #ffffff !important;
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+        }
+        body.dark-mode .btn-calc-order:hover {
+            background: #1d4ed8;
+            box-shadow: 0 6px 18px rgba(37, 99, 235, 0.5);
+        }
+
+        .calc-toggle-btn {
+            flex: 1;
+            padding: 11px 8px;
+            border: 2px solid var(--border-color);
+            background: var(--slot-bg);
+            color: var(--text-color);
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 13px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+        .calc-toggle-btn:hover {
+            border-color: var(--accent-color);
+        }
+        .calc-toggle-btn.active {
+            border-color: var(--accent-color);
+            background: var(--accent-color);
+            color: #ffffff !important;
+            box-shadow: 0 3px 10px rgba(39, 174, 96, 0.25);
+        }
+        body.dark-mode .calc-toggle-btn:hover {
+            border-color: #3b82f6;
+        }
+        body.dark-mode .calc-toggle-btn.active {
+            border-color: #2563eb;
+            background: #2563eb;
+            color: #ffffff !important;
+            box-shadow: 0 3px 10px rgba(37, 99, 235, 0.35);
+        }
+
+        .guide-pet-btn {
+            flex: 1;
+            padding: 11px 8px;
+            border: 2px solid var(--border-color);
+            background: var(--slot-bg);
+            color: var(--text-color);
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 13px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+        .guide-pet-btn:hover {
+            border-color: #ff7a00;
+        }
+        .guide-pet-btn.active {
+            border-color: #ff7a00;
+            background: #ff7a00;
+            color: #ffffff !important;
+            box-shadow: 0 3px 10px rgba(255, 122, 0, 0.3);
+        }
+        body.dark-mode .guide-pet-btn:hover {
+            border-color: #f97316;
+        }
+        body.dark-mode .guide-pet-btn.active {
+            border-color: #f97316;
+            background: #ea580c;
+            color: #ffffff !important;
+            box-shadow: 0 3px 12px rgba(234, 88, 12, 0.4);
+        }
+
+        .quick-food-chip {
+            padding: 6px 13px;
+            border: 1px solid var(--border-color);
+            background: var(--slot-bg);
+            color: var(--text-color);
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.15s ease;
+        }
+        .quick-food-chip:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+            transform: translateY(-1px);
+        }
+        body.dark-mode .quick-food-chip:hover {
+            border-color: #3b82f6;
+            color: #3b82f6;
+        }
 
         /* Cart Bar */
         .cart-bar { position:fixed; bottom:0; left:0; right:0; background:var(--cart-bg); padding:12px 18px; box-shadow:0 -4px 20px rgba(0,0,0,.14); display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border-color); z-index:1000; }
@@ -1642,10 +1803,10 @@
             <div style="margin-bottom: 14px;">
                 <label style="display: block; font-size: 12.5px; font-weight: 700; color: var(--gray-color); margin-bottom: 6px;">1. نوع الأليف:</label>
                 <div style="display: flex; gap: 8px;">
-                    <button type="button" id="calcTypeCat" onclick="setCalcPetType('cat')" style="flex: 1; padding: 11px; border: 2px solid var(--accent-color); background: var(--accent-color); color: #fff; border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.2s; font-family: inherit;">
+                    <button type="button" id="calcTypeCat" class="calc-toggle-btn active" onclick="setCalcPetType('cat')">
                         <span>🐱 قط</span>
                     </button>
-                    <button type="button" id="calcTypeDog" onclick="setCalcPetType('dog')" style="flex: 1; padding: 11px; border: 2px solid var(--border-color); background: var(--slot-bg); color: var(--text-color); border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.2s; font-family: inherit;">
+                    <button type="button" id="calcTypeDog" class="calc-toggle-btn" onclick="setCalcPetType('dog')">
                         <span>🐶 كلب</span>
                     </button>
                 </div>
@@ -1655,10 +1816,10 @@
             <div style="margin-bottom: 14px;">
                 <label style="display: block; font-size: 12.5px; font-weight: 700; color: var(--gray-color); margin-bottom: 6px;">2. المرحلة العمرية:</label>
                 <div style="display: flex; gap: 8px;">
-                    <button type="button" id="calcAgeAdult" onclick="setCalcAge('adult')" style="flex: 1; padding: 11px; border: 2px solid var(--accent-color); background: var(--accent-color); color: #fff; border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.2s; font-family: inherit;">
+                    <button type="button" id="calcAgeAdult" class="calc-toggle-btn active" onclick="setCalcAge('adult')">
                         <span>بالغ (أكتر من سنة)</span>
                     </button>
-                    <button type="button" id="calcAgeYoung" onclick="setCalcAge('young')" style="flex: 1; padding: 11px; border: 2px solid var(--border-color); background: var(--slot-bg); color: var(--text-color); border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.2s; font-family: inherit;">
+                    <button type="button" id="calcAgeYoung" class="calc-toggle-btn" onclick="setCalcAge('young')">
                         <span id="calcAgeYoungLabel">صغير (أقل من سنة - Kitten)</span>
                     </button>
                 </div>
@@ -1674,7 +1835,7 @@
             </div>
 
             <!-- زر الحساب -->
-            <button type="button" onclick="calculateDryFood()" class="btn-action" style="width: 100%; justify-content: center; padding: 12px; font-size: 14px; border-radius: 10px; background: var(--accent-color); box-shadow: 0 4px 14px rgba(39, 174, 96, 0.25);">
+            <button type="button" onclick="calculateDryFood()" class="btn-calc-submit">
                 <i class="fa-solid fa-wand-magic-sparkles"></i> احسب الكمية اليومية
             </button>
 
@@ -1698,7 +1859,7 @@
                         <span>احرص دائماً على توفير ماء شرب نظيف ونقي بجانب الدراي فود على مدار اليوم.</span>
                     </div>
                 </div>
-                <button type="button" onclick="scrollToDryFood()" class="btn-action" style="width: 100%; justify-content: center; padding: 11px; font-size: 13px; border-radius: 8px; background: var(--primary-color);">
+                <button type="button" onclick="scrollToDryFood()" class="btn-calc-order">
                     <i class="fa-solid fa-cart-shopping"></i> اطلب الدراي فود المناسب الآن
                 </button>
             </div>
@@ -1711,8 +1872,8 @@
 
             <!-- اختيار نوع الحيوان -->
             <div style="display: flex; gap: 10px; justify-content: center; margin-bottom: 14px;">
-                <button type="button" id="btn-pet-cat" onclick="setGuidePet('cat')" style="flex: 1; padding: 10px; border: 2px solid #ff7a00; background: #ff7a00; color: #fff; border-radius: 10px; font-weight: bold; font-size: 13px; cursor: pointer; font-family: inherit;">🐱 للقطط</button>
-                <button type="button" id="btn-pet-dog" onclick="setGuidePet('dog')" style="flex: 1; padding: 10px; border: 2px solid var(--border-color); background: var(--slot-bg); color: var(--text-color); border-radius: 10px; font-weight: bold; font-size: 13px; cursor: pointer; font-family: inherit;">🐶 للكلاب</button>
+                <button type="button" id="btn-pet-cat" class="guide-pet-btn active" onclick="setGuidePet('cat')">🐱 للقطط</button>
+                <button type="button" id="btn-pet-dog" class="guide-pet-btn" onclick="setGuidePet('dog')">🐶 للكلاب</button>
             </div>
 
             <!-- شريط البحث -->
@@ -1720,12 +1881,12 @@
 
             <!-- أزرار سريعة لأشهر الأطعمة -->
             <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 15px;">
-                <button type="button" onclick="quickFoodSearch('شوكولاتة')" style="padding: 6px 12px; border: 1px solid var(--border-color); background: var(--slot-bg); color: var(--text-color); border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;">شوكولاتة</button>
-                <button type="button" onclick="quickFoodSearch('فراخ')" style="padding: 6px 12px; border: 1px solid var(--border-color); background: var(--slot-bg); color: var(--text-color); border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;">فراخ مسلوقة</button>
-                <button type="button" onclick="quickFoodSearch('لبن')" style="padding: 6px 12px; border: 1px solid var(--border-color); background: var(--slot-bg); color: var(--text-color); border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;">لبن</button>
-                <button type="button" onclick="quickFoodSearch('تونة')" style="padding: 6px 12px; border: 1px solid var(--border-color); background: var(--slot-bg); color: var(--text-color); border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;">تونة</button>
-                <button type="button" onclick="quickFoodSearch('عظام')" style="padding: 6px 12px; border: 1px solid var(--border-color); background: var(--slot-bg); color: var(--text-color); border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;">عظام مطبوخة</button>
-                <button type="button" onclick="quickFoodSearch('بيض')" style="padding: 6px 12px; border: 1px solid var(--border-color); background: var(--slot-bg); color: var(--text-color); border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;">بيض</button>
+                <button type="button" class="quick-food-chip" onclick="quickFoodSearch('شوكولاتة')">شوكولاتة</button>
+                <button type="button" class="quick-food-chip" onclick="quickFoodSearch('فراخ')">فراخ مسلوقة</button>
+                <button type="button" class="quick-food-chip" onclick="quickFoodSearch('لبن')">لبن</button>
+                <button type="button" class="quick-food-chip" onclick="quickFoodSearch('تونة')">تونة</button>
+                <button type="button" class="quick-food-chip" onclick="quickFoodSearch('عظام')">عظام مطبوخة</button>
+                <button type="button" class="quick-food-chip" onclick="quickFoodSearch('بيض')">بيض</button>
             </div>
 
             <!-- نتيجة البحث -->
@@ -2551,12 +2712,12 @@
             const dogBtn = document.getElementById('calcTypeDog');
             const youngLabel = document.getElementById('calcAgeYoungLabel');
             if (type === 'cat') {
-                if (catBtn) { catBtn.style.background = 'var(--accent-color)'; catBtn.style.color = '#fff'; catBtn.style.borderColor = 'var(--accent-color)'; }
-                if (dogBtn) { dogBtn.style.background = 'var(--slot-bg)'; dogBtn.style.color = 'var(--text-color)'; dogBtn.style.borderColor = 'var(--border-color)'; }
+                if (catBtn) catBtn.classList.add('active');
+                if (dogBtn) dogBtn.classList.remove('active');
                 if (youngLabel) youngLabel.innerText = 'صغير (أقل من سنة - Kitten)';
             } else {
-                if (dogBtn) { dogBtn.style.background = 'var(--accent-color)'; dogBtn.style.color = '#fff'; dogBtn.style.borderColor = 'var(--accent-color)'; }
-                if (catBtn) { catBtn.style.background = 'var(--slot-bg)'; catBtn.style.color = 'var(--text-color)'; catBtn.style.borderColor = 'var(--border-color)'; }
+                if (dogBtn) dogBtn.classList.add('active');
+                if (catBtn) catBtn.classList.remove('active');
                 if (youngLabel) youngLabel.innerText = 'صغير (أقل من سنة - Puppy)';
             }
         }
@@ -2566,11 +2727,11 @@
             const adultBtn = document.getElementById('calcAgeAdult');
             const youngBtn = document.getElementById('calcAgeYoung');
             if (age === 'adult') {
-                if (adultBtn) { adultBtn.style.background = 'var(--accent-color)'; adultBtn.style.color = '#fff'; adultBtn.style.borderColor = 'var(--accent-color)'; }
-                if (youngBtn) { youngBtn.style.background = 'var(--slot-bg)'; youngBtn.style.color = 'var(--text-color)'; youngBtn.style.borderColor = 'var(--border-color)'; }
+                if (adultBtn) adultBtn.classList.add('active');
+                if (youngBtn) youngBtn.classList.remove('active');
             } else {
-                if (youngBtn) { youngBtn.style.background = 'var(--accent-color)'; youngBtn.style.color = '#fff'; youngBtn.style.borderColor = 'var(--accent-color)'; }
-                if (adultBtn) { adultBtn.style.background = 'var(--slot-bg)'; adultBtn.style.color = 'var(--text-color)'; adultBtn.style.borderColor = 'var(--border-color)'; }
+                if (youngBtn) youngBtn.classList.add('active');
+                if (adultBtn) adultBtn.classList.remove('active');
             }
         }
 
@@ -2657,11 +2818,11 @@
             const dogBtn = document.getElementById('btn-pet-dog');
             if (!catBtn || !dogBtn) return;
             if (pet === 'cat') {
-                catBtn.style.background = '#ff7a00'; catBtn.style.color = '#fff'; catBtn.style.borderColor = '#ff7a00';
-                dogBtn.style.background = 'var(--slot-bg)'; dogBtn.style.color = 'var(--text-color)'; dogBtn.style.borderColor = 'var(--border-color)';
+                catBtn.classList.add('active');
+                dogBtn.classList.remove('active');
             } else {
-                dogBtn.style.background = '#ff7a00'; dogBtn.style.color = '#fff'; dogBtn.style.borderColor = '#ff7a00';
-                catBtn.style.background = 'var(--slot-bg)'; catBtn.style.color = 'var(--text-color)'; catBtn.style.borderColor = 'var(--border-color)';
+                dogBtn.classList.add('active');
+                catBtn.classList.remove('active');
             }
             searchPetFood();
         }
