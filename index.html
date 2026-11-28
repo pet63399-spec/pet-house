@@ -4,7 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PET HOUSE | متجر مستلزمات وخدمات الحيوانات الأليفة</title>
+    <meta name="description" content="متجر وبوابة خدمات بيت هاوس Pet House - أفضل أطعمة، رمل، ومستلزمات القطط والكلاب وخدمات الحلاقة والرعاية البيطرية في المحلة الكبرى">
+    <meta name="theme-color" content="#111827">
+    <meta property="og:title" content="PET HOUSE | بيت هاوس لمستلزمات وخدمات الحيوانات الأليفة">
+    <meta property="og:description" content="متجرك المتكامل لكل ما يحتاجه أليفك: دراي فود، رمل، معلبات، رعاية بيطرية، وخدمات جرومينج بأفضل الأسعار.">
+    <meta property="og:image" content="logo.png">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="PET HOUSE | متجر مستلزمات وخدمات الحيوانات الأليفة">
+    <meta name="twitter:description" content="متجرك المتكامل لكل ما يحتاجه أليفك بأفضل الأسعار والتوصيل السريع في المحلة الكبرى.">
+    <meta name="twitter:image" content="logo.png">
     <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Firebase Web SDK (Compat CDN) -->
@@ -137,9 +148,12 @@
 
         /* Search */
         .search-container { position: relative; margin-bottom: 15px; }
-        .search-input { width:100%; padding:12px 14px 12px 40px; border-radius:12px; border:1px solid var(--border-color); background:var(--card-bg); color:var(--text-color); font-size:13.5px; font-weight:600; outline:none; transition:border-color .2s; }
+        .search-input { width:100%; padding:12px 14px 12px 64px; border-radius:12px; border:1px solid var(--border-color); background:var(--card-bg); color:var(--text-color); font-size:13.5px; font-weight:600; outline:none; transition:border-color .2s; }
         .search-input:focus { border-color: var(--blue-color); }
         .search-icon { position:absolute; left:14px; top:50%; transform:translateY(-50%); color:var(--gray-color); font-size:14px; pointer-events:none; }
+        .search-clear-icon { position:absolute; left:36px; top:50%; transform:translateY(-50%); color:var(--gray-color); font-size:16px; cursor:pointer; padding:4px; transition:color 0.15s; }
+        .search-clear-icon:hover { color:var(--danger-color); }
+        .section-block.search-section-empty { display: none !important; }
 
         /* Filter */
         .filter-chips { display:flex; gap:8px; overflow-x:auto; padding-bottom:8px; margin-bottom:10px; -webkit-overflow-scrolling:touch; }
@@ -707,6 +721,121 @@
             color: #111827;
         }
 
+        /* Toast Notification */
+        .toast-notification {
+            position: fixed;
+            bottom: 85px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: rgba(17, 24, 39, 0.95);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 13.5px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+            border: 1px solid rgba(255,255,255,0.12);
+            z-index: 9999;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            white-space: nowrap;
+        }
+        body.dark-mode .toast-notification {
+            background: rgba(30, 41, 59, 0.95);
+            border-color: rgba(255,255,255,0.15);
+            color: #f8fafc;
+        }
+        .toast-notification.show {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateX(-50%) translateY(0);
+        }
+        .toast-notification .toast-icon {
+            color: #2ecc71;
+            font-size: 16px;
+        }
+
+        /* Scroll To Top */
+        .scroll-to-top-btn {
+            position: fixed;
+            bottom: 142px;
+            left: 20px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--card-bg);
+            border: 1.5px solid var(--border-color);
+            color: var(--text-color);
+            box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(12px);
+            transition: all 0.25s ease;
+            z-index: 998;
+        }
+        .scroll-to-top-btn.visible {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+        .scroll-to-top-btn:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+        }
+
+        /* Responsive Desktop & Tablet Enhancement */
+        @media (min-width: 768px) {
+            .container {
+                max-width: 860px;
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+            .grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 14px;
+            }
+            .product-card {
+                height: 100%;
+            }
+            .hero-banner {
+                border-radius: 20px;
+                margin-top: 15px;
+            }
+            .cart-bar {
+                max-width: 860px;
+                left: 50%;
+                transform: translateX(-50%);
+                border-radius: 16px 16px 0 0;
+                border: 1px solid var(--border-color);
+                border-bottom: none;
+            }
+            .toast-notification {
+                bottom: 95px;
+            }
+        }
+        @media (min-width: 1024px) {
+            .container {
+                max-width: 980px;
+            }
+            .cart-bar {
+                max-width: 980px;
+            }
+        }
+
     </style>
 </head>
 <body>
@@ -749,7 +878,16 @@
 
         <div class="search-container">
             <input type="text" class="search-input" id="searchInput" placeholder="ابحث عن منتج أو خدمة..." oninput="handleSearch()">
+            <i class="fa-solid fa-circle-xmark search-clear-icon" id="searchClearBtn" onclick="clearSearch()" style="display:none;" title="مسح البحث"></i>
             <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        </div>
+
+        <!-- رسالة عدم وجود نتائج بحث -->
+        <div id="noSearchResults" style="display:none; text-align:center; padding:32px 16px; background:var(--card-bg); border:1px solid var(--border-color); border-radius:16px; margin:15px 0 25px 0; box-shadow:var(--card-shadow);">
+            <i class="fa-solid fa-magnifying-glass" style="font-size:36px; color:var(--gray-color); opacity:0.5; margin-bottom:12px;"></i>
+            <h4 style="font-size:15px; font-weight:800; color:var(--primary-color); margin-bottom:6px;">لم نجد أي نتائج مطابقة لـ "<span id="searchQueryText"></span>"</h4>
+            <p style="font-size:12.5px; color:var(--gray-color); margin-bottom:14px;">جرّب كتابة اسم المنتج بطريقة أخرى أو اضغط على الزر لعرض الكل</p>
+            <button type="button" onclick="clearSearch()" class="btn-action" style="margin:0 auto; padding:9px 20px; font-size:13px;">مسح البحث وعرض جميع المنتجات</button>
         </div>
 
         <div class="filter-chips">
@@ -1509,6 +1647,17 @@
 
     <a class="whatsapp-float" id="whatsappFloat" href="https://wa.me/201210556177" target="_blank" title="تواصل معنا عبر الواتساب"><i class="fa-brands fa-whatsapp"></i></a>
 
+    <!-- زر الصعود للأعلى السريع -->
+    <button class="scroll-to-top-btn" id="scrollToTopBtn" onclick="window.scrollTo({top:0, behavior:'smooth'})" title="الرجوع للأعلى" aria-label="الرجوع للأعلى">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- إشعار التنبيه العائم Toast -->
+    <div class="toast-notification" id="toastNotification">
+        <i class="fa-solid fa-circle-check toast-icon" id="toastIcon"></i>
+        <span id="toastMessage"></span>
+    </div>
+
     <!-- نافذة تأكيد هوية مدير المتجر برمز الأمان السري -->
     <div class="modal-overlay" id="adminOtpModal">
         <div class="modal-card" style="max-width:380px;text-align:center;">
@@ -2068,6 +2217,22 @@
         function toggleTheme() { const d = document.body.classList.toggle('dark-mode'); localStorage.setItem('petHouseTheme', d ? 'dark' : 'light'); updateThemeIcon(d); }
         function updateThemeIcon(d) { const i = document.getElementById('themeIcon'); if (i) { if (d) { i.className='fa-solid fa-sun'; i.style.color='#f1c40f'; } else { i.className='fa-solid fa-moon'; i.style.color=''; } } }
 
+        // === Toast Notifications ===
+        let toastTimeout = null;
+        function showToast(message, iconClass = 'fa-solid fa-circle-check', duration = 2400) {
+            const toast = document.getElementById('toastNotification');
+            const msgEl = document.getElementById('toastMessage');
+            const iconEl = document.getElementById('toastIcon');
+            if (!toast || !msgEl) return;
+            msgEl.textContent = message;
+            if (iconEl) iconEl.className = iconClass + ' toast-icon';
+            toast.classList.add('show');
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('show');
+            }, duration);
+        }
+
         // === Cart ===
         let cart = [];
         function loadCart() { try { cart = JSON.parse(localStorage.getItem('petHouseCart')) || []; } catch(e) { cart = []; } updateCart(); }
@@ -2090,6 +2255,7 @@
             }
             saveCart();
             updateCart();
+            showToast(`تمت إضافة "${name}" إلى السلة 🛒`);
         }
 
         function changeQty(index, delta) {
@@ -2110,6 +2276,7 @@
             if (confirm("هل تريد تفريغ السلة؟")) {
                 cart.forEach(i => { if (i.isService && (i.dateStr || i.date) && i.time) releaseBookedSlot(i.dateStr || i.date, i.time); });
                 cart = []; saveCart(); updateCart(); closeCartModal();
+                showToast("تم إفراغ السلة بالكامل 🗑️");
             }
         }
 
@@ -2133,20 +2300,78 @@
             if (totalEl) totalEl.innerText = grand + ' ج.م';
         }
 
+        // === تطبيع الكلمات العربية للبحث الذكي ===
+        function normalizeArabic(text) {
+            if (!text) return '';
+            return text.toString().toLowerCase()
+                .replace(/[\u064B-\u065F\u0670]/g, '')
+                .replace(/[إأآا]/g, 'ا')
+                .replace(/ى/g, 'ي')
+                .replace(/ة/g, 'ه')
+                .replace(/ؤ/g, 'و')
+                .replace(/ئ/g, 'ي')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
         // === Search & Filter ===
         function handleSearch() {
-            const q = document.getElementById('searchInput').value.trim().toLowerCase();
+            const input = document.getElementById('searchInput');
+            const rawVal = input ? input.value : '';
+            const q = normalizeArabic(rawVal);
+            const clearBtn = document.getElementById('searchClearBtn');
+            if (clearBtn) clearBtn.style.display = rawVal.length > 0 ? 'block' : 'none';
+
+            let visibleCount = 0;
             document.querySelectorAll('.product-card').forEach(c => {
-                const n = (c.getAttribute('data-name') || '').toLowerCase();
-                c.classList.toggle('hidden-by-search', q && !n.includes(q));
+                const n = normalizeArabic(c.getAttribute('data-name') || '');
+                const isMatch = !q || n.includes(q);
+                c.classList.toggle('hidden-by-search', !isMatch);
+                if (isMatch) visibleCount++;
             });
+
+            // إخفاء رؤوس الأقسام التي لا تحتوي على أي منتج مطابق أثناء البحث
+            document.querySelectorAll('.section-block').forEach(b => {
+                if (q) {
+                    const cards = b.querySelectorAll('.product-card');
+                    const visibleCards = b.querySelectorAll('.product-card:not(.hidden-by-search)');
+                    if (cards.length > 0 && visibleCards.length === 0) {
+                        b.classList.add('search-section-empty');
+                    } else {
+                        b.classList.remove('search-section-empty');
+                    }
+                } else {
+                    b.classList.remove('search-section-empty');
+                }
+            });
+
+            // إظهار رسالة لا توجد نتائج إذا لم يتطابق أي منتج
+            const noRes = document.getElementById('noSearchResults');
+            if (noRes) {
+                noRes.style.display = (q && visibleCount === 0) ? 'block' : 'none';
+                const queryText = document.getElementById('searchQueryText');
+                if (queryText) queryText.textContent = rawVal.trim();
+            }
         }
+
+        function clearSearch() {
+            const input = document.getElementById('searchInput');
+            if (input) {
+                input.value = '';
+                input.focus();
+            }
+            handleSearch();
+        }
+
         function filterSection(section, el) {
             document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
             el.classList.add('active');
             document.querySelectorAll('.section-block').forEach(b => {
                 b.classList.toggle('section-hidden', section !== 'all' && b.getAttribute('data-section') !== section);
             });
+            if (document.getElementById('searchInput') && document.getElementById('searchInput').value.trim() !== '') {
+                handleSearch();
+            }
         }
 
         // === دليل الأطعمة الآمنة والممنوعة ===
@@ -2614,9 +2839,6 @@
             if (e.target === document.getElementById('adminOtpModal')) closeAdminOtpModal();
         }
 
-        // ==========================================
-        // === لوحة تحكم وإدارة المتجر (أحمد جمال) ===
-        // ==========================================
         // ==========================================
         // === لوحة تحكم وإدارة المتجر (أحمد جمال) ===
         // ==========================================
@@ -4079,6 +4301,11 @@
             autoApplyShippingZone();
             updateProductsStockUI();
             if (!getCurrentUser()) setTimeout(() => openAuthModal(), 500);
+
+            window.addEventListener('scroll', () => {
+                const btn = document.getElementById('scrollToTopBtn');
+                if (btn) btn.classList.toggle('visible', window.scrollY > 350);
+            }, { passive: true });
         });
     </script>
 </body>
