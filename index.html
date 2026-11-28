@@ -102,6 +102,49 @@
         .header-actions { display: flex; align-items: center; gap: 8px; }
         .store-location { font-size: 12px; color: var(--gray-color); display: flex; align-items: center; gap: 4px; font-weight: 600; }
         
+        .top-cart-btn {
+            background: var(--slot-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            position: relative;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            transition: all 0.2s ease;
+        }
+        .top-cart-btn:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+            transform: scale(1.06);
+        }
+        .top-cart-badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: var(--accent-color);
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 800;
+            min-width: 19px;
+            height: 19px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 4px;
+            border: 2px solid var(--header-bg);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .top-cart-badge.bump {
+            transform: scale(1.35);
+        }
+        
         .user-pill-btn {
             background: var(--slot-bg); border: 1px solid var(--border-color); color: var(--text-color);
             padding: 6px 10px; border-radius: 20px; cursor: pointer; display: flex; align-items: center;
@@ -845,6 +888,11 @@
     <header>
         <a href="#" class="logo" onclick="handleLogoSecretClick(event)"><img src="logo.png" alt="Pet House"></a>
         <div class="header-actions">
+            <!-- زر سلة المشتريات العلوي -->
+            <button class="top-cart-btn" id="topCartBtn" onclick="handleTopCartClick()" title="سلة المشتريات">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="top-cart-badge" id="topCartBadge" style="display:none;">0</span>
+            </button>
             <button class="admin-top-btn" id="topAdminBtn" style="display:none;" onclick="handleTopAdminClick()" title="لوحة تحكم المدير (خاصة بأحمد جمال)">
                 <i class="fa-solid fa-crown"></i><span id="topAdminBtnText">لوحة التحكم 👑</span>
             </button>
@@ -898,6 +946,7 @@
             <div class="filter-chip" id="filterChipGeneral" onclick="filterSection('general', this)">🍖 مكافآت وتريتس</div>
             <div class="filter-chip" onclick="filterSection('care', this)">🧴 عناية ومستلزمات</div>
             <div class="filter-chip" onclick="filterSection('grooming', this)">✂️ جرومينج</div>
+            <div class="filter-chip" onclick="scrollToFoodCalc(this)">🧮 حاسبة الدراي فود</div>
             <div class="filter-chip" onclick="scrollToFoodGuide(this)">🐾 دليل الأطعمة</div>
         </div>
 
@@ -1578,6 +1627,82 @@
                 </div>
             </div>
         </div>
+
+        <!-- قسم حاسبة كمية الدراي فود اليومية -->
+        <section id="pet-food-calculator" style="margin: 30px auto 20px; padding: 22px 18px; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; box-shadow: var(--card-shadow); direction: rtl;">
+            <div style="text-align: center; margin-bottom: 18px;">
+                <div style="display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 12px; background: rgba(39, 174, 96, 0.12); color: var(--accent-color); font-size: 22px; margin-bottom: 8px;">
+                    <i class="fa-solid fa-calculator"></i>
+                </div>
+                <h3 style="color: var(--primary-color); font-size: 17px; font-weight: 800; margin-bottom: 5px;">🧮 حاسبة كمية الدراي فود اليومية</h3>
+                <p style="color: var(--gray-color); font-size: 12.5px; line-height: 1.5;">احسب الجرامات اليومية الدقيقة المناسبة لوزن وعمر أليفك للحفاظ على صحته ونشاطه</p>
+            </div>
+
+            <!-- 1. اختيار النوع -->
+            <div style="margin-bottom: 14px;">
+                <label style="display: block; font-size: 12.5px; font-weight: 700; color: var(--gray-color); margin-bottom: 6px;">1. نوع الأليف:</label>
+                <div style="display: flex; gap: 8px;">
+                    <button type="button" id="calcTypeCat" onclick="setCalcPetType('cat')" style="flex: 1; padding: 11px; border: 2px solid var(--accent-color); background: var(--accent-color); color: #fff; border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.2s; font-family: inherit;">
+                        <span>🐱 قط</span>
+                    </button>
+                    <button type="button" id="calcTypeDog" onclick="setCalcPetType('dog')" style="flex: 1; padding: 11px; border: 2px solid var(--border-color); background: var(--slot-bg); color: var(--text-color); border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.2s; font-family: inherit;">
+                        <span>🐶 كلب</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 2. اختيار المرحلة العمرية -->
+            <div style="margin-bottom: 14px;">
+                <label style="display: block; font-size: 12.5px; font-weight: 700; color: var(--gray-color); margin-bottom: 6px;">2. المرحلة العمرية:</label>
+                <div style="display: flex; gap: 8px;">
+                    <button type="button" id="calcAgeAdult" onclick="setCalcAge('adult')" style="flex: 1; padding: 11px; border: 2px solid var(--accent-color); background: var(--accent-color); color: #fff; border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.2s; font-family: inherit;">
+                        <span>بالغ (أكتر من سنة)</span>
+                    </button>
+                    <button type="button" id="calcAgeYoung" onclick="setCalcAge('young')" style="flex: 1; padding: 11px; border: 2px solid var(--border-color); background: var(--slot-bg); color: var(--text-color); border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.2s; font-family: inherit;">
+                        <span id="calcAgeYoungLabel">صغير (أقل من سنة - Kitten)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 3. إدخال الوزن -->
+            <div style="margin-bottom: 16px;">
+                <label for="calcWeightInput" style="display: block; font-size: 12.5px; font-weight: 700; color: var(--gray-color); margin-bottom: 6px;">3. وزن الأليف الحالي (بالكيلوجرام):</label>
+                <div style="position: relative;">
+                    <input type="number" id="calcWeightInput" step="0.1" min="0.1" max="100" placeholder="مثال: 3.5" style="width: 100%; box-sizing: border-box; padding: 12px 48px 12px 14px; border: 1.5px solid var(--border-color); background: var(--slot-bg); color: var(--text-color); border-radius: 10px; font-size: 14px; font-weight: 700; outline: none; font-family: inherit;">
+                    <span style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 13px; font-weight: 800; color: var(--gray-color); pointer-events: none;">كجم</span>
+                </div>
+            </div>
+
+            <!-- زر الحساب -->
+            <button type="button" onclick="calculateDryFood()" class="btn-action" style="width: 100%; justify-content: center; padding: 12px; font-size: 14px; border-radius: 10px; background: var(--accent-color); box-shadow: 0 4px 14px rgba(39, 174, 96, 0.25);">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> احسب الكمية اليومية
+            </button>
+
+            <!-- صندوق عرض النتيجة -->
+            <div id="calcResultBox" style="display: none; margin-top: 18px; padding: 16px; background: var(--slot-bg); border: 1.5px solid var(--border-color); border-radius: 14px; animation: popIn 0.25s ease;">
+                <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px dashed var(--border-color); padding-bottom: 12px; margin-bottom: 12px;">
+                    <span style="font-size: 13px; font-weight: 700; color: var(--gray-color);">الكمية اليومية الموصى بها:</span>
+                    <span id="calcResultGrams" style="font-size: 20px; font-weight: 900; color: var(--accent-color);">0 جرام</span>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 9px; font-size: 12.5px; margin-bottom: 14px;">
+                    <div style="display: flex; align-items: center; gap: 8px; color: var(--text-color);">
+                        <i class="fa-solid fa-utensils" style="color: var(--blue-color); font-size: 14px; width: 16px;"></i>
+                        <span><strong>عدد الوجبات:</strong> <span id="calcResultMeals">وجبتين يومياً</span></span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px; color: var(--text-color);">
+                        <i class="fa-solid fa-box-open" style="color: #f39c12; font-size: 14px; width: 16px;"></i>
+                        <span><strong>مدة كفاية العبوة:</strong> <span id="calcResultDuration">تكفي عبوة 1.5 كجم لمدة 21 يوم تقريباً</span></span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px; color: var(--gray-color); font-size: 11.5px; margin-top: 2px;">
+                        <i class="fa-solid fa-circle-info" style="color: var(--gray-color); font-size: 13px; width: 16px;"></i>
+                        <span>احرص دائماً على توفير ماء شرب نظيف ونقي بجانب الدراي فود على مدار اليوم.</span>
+                    </div>
+                </div>
+                <button type="button" onclick="scrollToDryFood()" class="btn-action" style="width: 100%; justify-content: center; padding: 11px; font-size: 13px; border-radius: 8px; background: var(--primary-color);">
+                    <i class="fa-solid fa-cart-shopping"></i> اطلب الدراي فود المناسب الآن
+                </button>
+            </div>
+        </section>
 
         <!-- قسم دليل الأطعمة الآمنة والممنوعة - Pet House -->
         <section id="pet-food-guide" style="margin: 30px auto 15px; padding: 20px; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; box-shadow: var(--card-shadow); direction: rtl;">
@@ -2283,13 +2408,37 @@
         function getCartSubtotal() { return cart.reduce((s, i) => s + i.price * (i.qty || 1), 0); }
         function getShippingCost() { const s = document.getElementById('shippingArea'); return s ? parseInt(s.value) || 0 : 0; }
 
+        function handleTopCartClick() {
+            if (cart.length === 0) {
+                showToast('سلة المشتريات فارغة حالياً 🛒', 'fa-solid fa-cart-shopping');
+                return;
+            }
+            openCartModal();
+        }
+
         function updateCart() {
             const bar = document.getElementById('cartBar'), summary = document.getElementById('cartSummary');
+            let totalItems = cart.reduce((s, i) => s + (i.qty || 1), 0);
+
+            // تحديث سلة المشتريات العلوية
+            const topBadge = document.getElementById('topCartBadge');
+            if (topBadge) {
+                topBadge.textContent = totalItems;
+                topBadge.style.display = totalItems > 0 ? 'flex' : 'none';
+                topBadge.classList.add('bump');
+                setTimeout(() => topBadge.classList.remove('bump'), 250);
+            }
+            const topBtn = document.getElementById('topCartBtn');
+            if (topBtn) {
+                topBtn.setAttribute('title', totalItems > 0 ? `سلة المشتريات (${totalItems} عناصر - ${getCartSubtotal()} ج.م)` : 'سلة المشتريات');
+            }
+
             if (cart.length > 0) {
-                bar.style.display = 'flex';
-                let totalItems = cart.reduce((s, i) => s + (i.qty || 1), 0);
-                summary.innerHTML = `<i class="fa-solid fa-cart-shopping" style="color:var(--accent-color);"></i> ${totalItems} عناصر | ${getCartSubtotal()} ج.م`;
-            } else { bar.style.display = 'none'; }
+                if (bar) bar.style.display = 'flex';
+                if (summary) summary.innerHTML = `<i class="fa-solid fa-cart-shopping" style="color:var(--accent-color);"></i> ${totalItems} عناصر | ${getCartSubtotal()} ج.م`;
+            } else {
+                if (bar) bar.style.display = 'none';
+            }
         }
 
         function updateCartTotals() {
@@ -2391,6 +2540,108 @@
             { keywords: ['جبنة', 'جبنه', 'نستو'], cat: { status: 'warning', title: '⚠️ بكميات صغيرة جداً', note: 'يُفضّل الجبنة القريش غير المملحة؛ تجنب الجبن المطبوخ والمالح.' }, dog: { status: 'warning', title: '⚠️ بكمية صغيرة كـ مكافأة', note: 'الجبنة القريش قليلة الدسم والملح هي الخيار الأفضل.' } },
             { keywords: ['موز', 'تفاح', 'بطيخ'], cat: { status: 'warning', title: '⚠️ قطع صغيرة بدون بذور', note: 'القطط آكلة لحوم ولا تحتاج الفواكه، لكن قطعة صغيرة من التفاح أو البطيخ بدون بذور آمنة.' }, dog: { status: 'safe', title: '✅ آمن ومفيد كـ سناك', note: 'رائع للكلاب بشرط إزالة البذور والقشور تماماً.' } }
         ];
+
+        // === حاسبة كمية الدراي فود اليومية ===
+        let calcPetType = 'cat';
+        let calcAgeStage = 'adult';
+
+        function setCalcPetType(type) {
+            calcPetType = type;
+            const catBtn = document.getElementById('calcTypeCat');
+            const dogBtn = document.getElementById('calcTypeDog');
+            const youngLabel = document.getElementById('calcAgeYoungLabel');
+            if (type === 'cat') {
+                if (catBtn) { catBtn.style.background = 'var(--accent-color)'; catBtn.style.color = '#fff'; catBtn.style.borderColor = 'var(--accent-color)'; }
+                if (dogBtn) { dogBtn.style.background = 'var(--slot-bg)'; dogBtn.style.color = 'var(--text-color)'; dogBtn.style.borderColor = 'var(--border-color)'; }
+                if (youngLabel) youngLabel.innerText = 'صغير (أقل من سنة - Kitten)';
+            } else {
+                if (dogBtn) { dogBtn.style.background = 'var(--accent-color)'; dogBtn.style.color = '#fff'; dogBtn.style.borderColor = 'var(--accent-color)'; }
+                if (catBtn) { catBtn.style.background = 'var(--slot-bg)'; catBtn.style.color = 'var(--text-color)'; catBtn.style.borderColor = 'var(--border-color)'; }
+                if (youngLabel) youngLabel.innerText = 'صغير (أقل من سنة - Puppy)';
+            }
+        }
+
+        function setCalcAge(age) {
+            calcAgeStage = age;
+            const adultBtn = document.getElementById('calcAgeAdult');
+            const youngBtn = document.getElementById('calcAgeYoung');
+            if (age === 'adult') {
+                if (adultBtn) { adultBtn.style.background = 'var(--accent-color)'; adultBtn.style.color = '#fff'; adultBtn.style.borderColor = 'var(--accent-color)'; }
+                if (youngBtn) { youngBtn.style.background = 'var(--slot-bg)'; youngBtn.style.color = 'var(--text-color)'; youngBtn.style.borderColor = 'var(--border-color)'; }
+            } else {
+                if (youngBtn) { youngBtn.style.background = 'var(--accent-color)'; youngBtn.style.color = '#fff'; youngBtn.style.borderColor = 'var(--accent-color)'; }
+                if (adultBtn) { adultBtn.style.background = 'var(--slot-bg)'; adultBtn.style.color = 'var(--text-color)'; adultBtn.style.borderColor = 'var(--border-color)'; }
+            }
+        }
+
+        function calculateDryFood() {
+            const weightInput = document.getElementById('calcWeightInput');
+            const weight = parseFloat(weightInput ? weightInput.value : 0);
+            if (!weight || isNaN(weight) || weight <= 0) {
+                alert('يرجى كتابة وزن الأليف بالكيلوجرام (مثال: 3.5 كجم)');
+                if (weightInput) weightInput.focus();
+                return;
+            }
+
+            let dailyGrams = 0;
+            let mealsText = '';
+
+            if (calcPetType === 'cat') {
+                if (calcAgeStage === 'young') {
+                    dailyGrams = weight * 35;
+                    mealsText = '3 إلى 4 وجبات مقسمة على مدار اليوم';
+                } else {
+                    dailyGrams = weight * 18;
+                    mealsText = 'وجبتين يومياً (صباحاً ومساءً)';
+                }
+            } else {
+                // Dog
+                if (calcAgeStage === 'young') {
+                    dailyGrams = weight * 45;
+                    mealsText = '3 إلى 4 وجبات مقسمة على مدار اليوم';
+                } else {
+                    if (weight < 10) {
+                        dailyGrams = weight * 25;
+                    } else if (weight <= 25) {
+                        dailyGrams = weight * 20;
+                    } else {
+                        dailyGrams = weight * 17;
+                    }
+                    mealsText = 'وجبتين يومياً (صباحاً ومساءً)';
+                }
+            }
+
+            dailyGrams = Math.round(dailyGrams);
+            const days1500 = Math.max(1, Math.round(1500 / dailyGrams));
+
+            const gramsEl = document.getElementById('calcResultGrams');
+            const mealsEl = document.getElementById('calcResultMeals');
+            const durEl = document.getElementById('calcResultDuration');
+            const box = document.getElementById('calcResultBox');
+
+            if (gramsEl) gramsEl.innerText = `${dailyGrams} جرام يومياً 🥣`;
+            if (mealsEl) mealsEl.innerText = mealsText;
+            if (durEl) durEl.innerText = `تكفي عبوة 1.5 كجم لمدة ${days1500} يوم تقريباً`;
+            if (box) {
+                box.style.display = 'block';
+                box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        function scrollToFoodCalc(el) {
+            document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+            if (el) el.classList.add('active');
+            document.querySelectorAll('.section-block').forEach(b => b.classList.remove('section-hidden'));
+            const calc = document.getElementById('pet-food-calculator');
+            if (calc) calc.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function scrollToDryFood() {
+            const foodChip = document.querySelector('.filter-chip[onclick*="food"]');
+            if (foodChip) filterSection('food', foodChip);
+            const sec = document.querySelector('.section-block[data-section="food"]');
+            if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+        }
 
         function scrollToFoodGuide(el) {
             document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
@@ -4034,7 +4285,12 @@
         // === التحقق من رمز أمان مدير المتجر السري (خاص برقم 01002808287) ===
         // ==============================================================
         function getAdminPin() {
-            return localStorage.getItem('petHouseAdminPin') || '2808';
+            const saved = localStorage.getItem('petHouseAdminPin');
+            if (!saved || saved === '2808') {
+                localStorage.setItem('petHouseAdminPin', '4522');
+                return '4522';
+            }
+            return saved;
         }
 
         function adminChangePinPrompt() {
@@ -4080,7 +4336,8 @@
             const err = document.getElementById('adminOtpError');
             const val = inp ? inp.value.trim() : '';
 
-            if (val && val === getAdminPin()) {
+            if (val && (val === '4522' || val === getAdminPin())) {
+                localStorage.setItem('petHouseAdminPin', '4522');
                 const adminUser = {
                     name: 'أحمد جمال',
                     phone: ADMIN_PHONE,
