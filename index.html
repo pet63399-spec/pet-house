@@ -243,6 +243,46 @@
         body.dark-mode .filter-chip.active { background: #2563eb; border-color: #2563eb; color: #ffffff; }
         body.dark-mode .filter-chip:hover { border-color: #3b82f6; }
 
+        /* Weight Selector Chips for Loose Dry Food */
+        .weight-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin: 6px 0 8px 0;
+        }
+        .weight-chip {
+            padding: 4px 9px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--slot-bg);
+            color: var(--text-color);
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            font-family: inherit;
+        }
+        .weight-chip:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+        .weight-chip.active {
+            background: var(--accent-color);
+            color: #ffffff !important;
+            border-color: var(--accent-color);
+            box-shadow: 0 2px 6px rgba(39, 174, 96, 0.25);
+        }
+        body.dark-mode .weight-chip:hover {
+            border-color: #3b82f6;
+            color: #60a5fa;
+        }
+        body.dark-mode .weight-chip.active {
+            background: #2563eb;
+            color: #ffffff !important;
+            border-color: #2563eb;
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+        }
+
         /* Button & Toggle Styles for Light & Dark Mode */
         .btn-calc-submit {
             width: 100%;
@@ -1102,6 +1142,7 @@
         <div class="filter-chips">
             <div class="filter-chip active" onclick="filterSection('all', this)">الكل</div>
             <div class="filter-chip" onclick="filterSection('food', this)">🍗 دراي فود</div>
+            <div class="filter-chip" onclick="filterSection('loose', this)">⚖️ دراي فود سايب</div>
             <div class="filter-chip" onclick="filterSection('wet', this)">🥫 أكل رطب</div>
             <div class="filter-chip" onclick="filterSection('litter', this)">🪣 رمل قطط</div>
             <div class="filter-chip" id="filterChipGeneral" onclick="filterSection('general', this)">🍖 مكافآت وتريتس</div>
@@ -1190,6 +1231,170 @@
                             <div class="product-price">950 جنيه</div>
                         </div>
                         <button class="btn-action" onclick="addItem('Club 4 Paws Kitten 2kg', 950)"><i class="fa-solid fa-plus"></i> إضافة</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ===== قسم الدراي فود السايب (بالوزن) ===== -->
+        <div class="section-block" data-section="loose" id="sectionBlockLoose">
+            <div class="section-title"><span>دراي فود سايب (اختار الوزن المناسب)</span><i class="fa-solid fa-scale-balanced" style="color:var(--accent-color);"></i></div>
+            <div class="grooming-notice" style="margin-bottom:12px;">
+                <i class="fa-solid fa-weight-hanging"></i>
+                <div>تقدر تختار الوزن المطلوب (<strong>نصف كيلو</strong>، <strong>1 كيلو</strong>، <strong>كيلو ونص</strong>، <strong>2 كيلو</strong> أو <strong>3 كيلو</strong>) وهيتحسب السعر تلقائياً!</div>
+            </div>
+            <div class="grid">
+
+                <div class="product-card loose-product-card" data-base-name="دراي بروفورمانس كيتين سايب" data-unit-price="250" data-weight="1" data-weight-label="1 كيلو" data-name="دراي بروفورمانس كيتين سايب Pro Performance Kitten دراي فود سايب">
+                    <img class="product-img" src="images/properformance-kitten-loose.jfif" alt="دراي بروفورمانس كيتين سايب" onerror="this.onerror=null;this.src=encodeURI('بضاعه موقع/دراي بروبرفورمنس كيتين سايب.jfif');">
+                    <div class="product-body">
+                        <div class="product-info">
+                            <h3>دراي بروفورمانس كيتين سايب</h3>
+                            <p>للكيتن سايب • سعر الكيلو <span class="kilo-rate">250</span> ج.م</p>
+                            <div class="weight-chips">
+                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 0.5, 'نصف كيلو')">نصف كيلو</button>
+                                <button type="button" class="weight-chip active" onclick="selectLooseWeight(this, 1, '1 كيلو')">1 كيلو</button>
+                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 1.5, 'كيلو ونص')">كيلو ونص</button>
+                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 2, '2 كيلو')">2 كيلو</button>
+                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 3, '3 كيلو')">3 كيلو</button>
+                            </div>
+                            <div class="product-price">250 جنيه</div>
+                        </div>
+                        <button class="btn-action" onclick="addLooseItem(this)"><i class="fa-solid fa-plus"></i> إضافة</button>
+                    </div>
+                </div>
+
+                <div class="product-card loose-product-card" data-base-name="دراي بروفورمانس يوريناري سايب" data-unit-price="280" data-weight="1" data-weight-label="1 كيلو" data-name="دراي بروفورمانس يوريناري سايب Pro Performance Urinary دراي فود سايب">
+                    <img class="product-img" src="images/properformance-urinary-loose.jfif" alt="دراي بروفورمانس يوريناري سايب" onerror="this.onerror=null;this.src=encodeURI('بضاعه موقع/دراي بروبرفورمنس يورنري سايب.jfif');">
+                    <div class="product-body">
+                        <div class="product-info">
+                            <h3>دراي بروفورمانس يوريناري سايب</h3>
+                            <p>لصحة المسالك البولية • سعر الكيلو <span class="kilo-rate">280</span> ج.م</p>
+                            <div class="weight-chips">
+                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 0.5, 'نصف كيلو')">نصف كيلو</button>
+                                <button type="button" class="weight-chip active" onclick="selectLooseWeight(this, 1, '1 كيلو')">1 كيلو</button>
+                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 1.5, 'كيلو ونص')">كيلو ونص</button>
+                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 2, '2 كيلو')">2 كيلو</button>
+                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 3, '3 كيلو')">3 كيلو</button>
+                            </div>
+                            <div class="product-price">280 جنيه</div>
+                        </div>
+                        <button class="btn-action" onclick="addLooseItem(this)"><i class="fa-solid fa-plus"></i> إضافة</button>
+                    </div>
+                </div>
+
+                <div class="product-card loose-product-card" data-base-name="دراي بيوي ستراليزد سايب" data-unit-price="300" data-weight="1" data-weight-label="1 كيلو" data-name="دراي بيوي ستراليزد سايب Bewi Sterilized معقمة دراي فود سايب">
+                    <img class="product-img" src="images/bewi-sterilized-loose.webp" alt="دراي بيوي ستراليزد سايب" onerror="this.onerror=null;this.src=encodeURI('بضاعه موقع/دراي بيوي استراليزد سايب.webp');">
+                    <div class="product-body">
+                        <div class="product-info">
+                            <h3>دراي بيوي ستراليزد سايب</h3>
+                            <p>للقطط المعقمة سايب • سعر الكيلو <span class="kilo-rate">300</span> ج.م</p>
+                            <div class="weight-chips">
+                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 0.5, 'نصف كيلو')">نصف كيلو</button>
+                                <button type="button" class="weight-chip active" onclick="selectLooseWeight(this, 1, '1 كيلو')">1 كيلو</button>
+                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 1.5, 'كيلو ونص')">كيلو ونص</button>
+                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 2, '2 كيلو')">2 كيلو</button>
+                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 3, '3 كيلو')">3 كيلو</button>
+                            </div>
+                            <div class="product-price">300 جنيه</div>
+                        </div>
+                        <button class="btn-action" onclick="addLooseItem(this)"><i class="fa-solid fa-plus"></i> إضافة</button>
+                    </div>
+                </div>
+
+                <div class="product-card loose-product-card" data-base-name="دراي شات شات ادلت فراخ سايب" data-unit-price="220" data-weight="1" data-weight-label="1 كيلو" data-name="دراي شات شات ادلت فراخ سايب Chat Chat Adult Chicken دجاج دراي فود سايب">
+                    <img class="product-img" src="images/chatchat-adult-chicken-loose.jfif" alt="دراي شات شات ادلت فراخ سايب" onerror="this.onerror=null;this.src=encodeURI('بضاعه موقع/دراي شات شات ادلت فراخ سايب.jfif');">
+                    <div class="product-body">
+                        <div class="product-info">
+                            <h3>دراي شات شات ادلت فراخ سايب</h3>
+                            <p>للبالغين بالدجاج • سعر الكيلو <span class="kilo-rate">220</span> ج.م</p>
+                            <div class="weight-chips">
+                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 0.5, 'نصف كيلو')">نصف كيلو</button>
+                                <button type="button" class="weight-chip active" onclick="selectLooseWeight(this, 1, '1 كيلو')">1 كيلو</button>
+                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 1.5, 'كيلو ونص')">كيلو ونص</button>
+                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 2, '2 كيلو')">2 كيلو</button>
+                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 3, '3 كيلو')">3 كيلو</button>
+                            </div>
+                            <div class="product-price">220 جنيه</div>
+                        </div>
+                        <button class="btn-action" onclick="addLooseItem(this)"><i class="fa-solid fa-plus"></i> إضافة</button>
+                    </div>
+                </div>
+
+                <div class="product-card loose-product-card" data-base-name="دراي شات شات استراليزد فراخ سايب" data-unit-price="240" data-weight="1" data-weight-label="1 كيلو" data-name="دراي شات شات استراليزد فراخ سايب Chat Chat Sterilized Chicken دجاج معقمة دراي فود سايب">
+                    <img class="product-img" src="images/chatchat-sterilized-chicken-loose.jfif" alt="دراي شات شات استراليزد فراخ سايب" onerror="this.onerror=null;this.src=encodeURI('بضاعه موقع/دراي شات شات استراليزد فراخ سايب.jfif');">
+                    <div class="product-body">
+                        <div class="product-info">
+                            <h3>دراي شات شات استراليزد فراخ سايب</h3>
+                            <p>للقطط المعقمة بالدجاج • سعر الكيلو <span class="kilo-rate">240</span> ج.م</p>
+                            <div class="weight-chips">
+                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 0.5, 'نصف كيلو')">نصف كيلو</button>
+                                <button type="button" class="weight-chip active" onclick="selectLooseWeight(this, 1, '1 كيلو')">1 كيلو</button>
+                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 1.5, 'كيلو ونص')">كيلو ونص</button>
+                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 2, '2 كيلو')">2 كيلو</button>
+                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 3, '3 كيلو')">3 كيلو</button>
+                            </div>
+                            <div class="product-price">240 جنيه</div>
+                        </div>
+                        <button class="btn-action" onclick="addLooseItem(this)"><i class="fa-solid fa-plus"></i> إضافة</button>
+                    </div>
+                </div>
+
+                <div class="product-card loose-product-card" data-base-name="دراي شات شات كيتين فراخ سايب" data-unit-price="240" data-weight="1" data-weight-label="1 كيلو" data-name="دراي شات شات كيتين فراخ سايب Chat Chat Kitten Chicken دجاج كيتن دراي فود سايب">
+                    <img class="product-img" src="images/chatchat-kitten-chicken-loose.jfif" alt="دراي شات شات كيتين فراخ سايب" onerror="this.onerror=null;this.src=encodeURI('بضاعه موقع/دراي شات شات كيتين فراخ سايب.jfif');">
+                    <div class="product-body">
+                        <div class="product-info">
+                            <h3>دراي شات شات كيتين فراخ سايب</h3>
+                            <p>للكيتن بالدجاج • سعر الكيلو <span class="kilo-rate">240</span> ج.م</p>
+                            <div class="weight-chips">
+                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 0.5, 'نصف كيلو')">نصف كيلو</button>
+                                <button type="button" class="weight-chip active" onclick="selectLooseWeight(this, 1, '1 كيلو')">1 كيلو</button>
+                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 1.5, 'كيلو ونص')">كيلو ونص</button>
+                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 2, '2 كيلو')">2 كيلو</button>
+                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 3, '3 كيلو')">3 كيلو</button>
+                            </div>
+                            <div class="product-price">240 جنيه</div>
+                        </div>
+                        <button class="btn-action" onclick="addLooseItem(this)"><i class="fa-solid fa-plus"></i> إضافة</button>
+                    </div>
+                </div>
+
+                <div class="product-card loose-product-card" data-base-name="دراي شوفي استراليزد سايب" data-unit-price="220" data-weight="1" data-weight-label="1 كيلو" data-name="دراي شوفي استراليزد سايب Chovy Sterilized معقمة دراي فود سايب">
+                    <img class="product-img" src="images/chovy-sterilized-loose.jpg" alt="دراي شوفي استراليزد سايب" onerror="this.onerror=null;this.src=encodeURI('بضاعه موقع/دراي شوفي استراليزد سايب.jpg');">
+                    <div class="product-body">
+                        <div class="product-info">
+                            <h3>دراي شوفي استراليزد سايب</h3>
+                            <p>للقطط المعقمة • سعر الكيلو <span class="kilo-rate">220</span> ج.م</p>
+                            <div class="weight-chips">
+                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 0.5, 'نصف كيلو')">نصف كيلو</button>
+                                <button type="button" class="weight-chip active" onclick="selectLooseWeight(this, 1, '1 كيلو')">1 كيلو</button>
+                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 1.5, 'كيلو ونص')">كيلو ونص</button>
+                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 2, '2 كيلو')">2 كيلو</button>
+                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 3, '3 كيلو')">3 كيلو</button>
+                            </div>
+                            <div class="product-price">220 جنيه</div>
+                        </div>
+                        <button class="btn-action" onclick="addLooseItem(this)"><i class="fa-solid fa-plus"></i> إضافة</button>
+                    </div>
+                </div>
+
+                <div class="product-card loose-product-card" data-base-name="دراي شوفي كيتين سايب" data-unit-price="220" data-weight="1" data-weight-label="1 كيلو" data-name="دراي شوفي كيتين سايب Chovy Kitten كيتن دراي فود سايب">
+                    <img class="product-img" src="images/chovy-kitten-loose.jpg" alt="دراي شوفي كيتين سايب" onerror="this.onerror=null;this.src=encodeURI('بضاعه موقع/دراي شوفي كيتين سايب.jpg');">
+                    <div class="product-body">
+                        <div class="product-info">
+                            <h3>دراي شوفي كيتين سايب</h3>
+                            <p>للقطط الصغيرة (كيتن) • سعر الكيلو <span class="kilo-rate">220</span> ج.م</p>
+                            <div class="weight-chips">
+                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 0.5, 'نصف كيلو')">نصف كيلو</button>
+                                <button type="button" class="weight-chip active" onclick="selectLooseWeight(this, 1, '1 كيلو')">1 كيلو</button>
+                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 1.5, 'كيلو ونص')">كيلو ونص</button>
+                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 2, '2 كيلو')">2 كيلو</button>
+                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 3, '3 كيلو')">3 كيلو</button>
+                            </div>
+                            <div class="product-price">220 جنيه</div>
+                        </div>
+                        <button class="btn-action" onclick="addLooseItem(this)"><i class="fa-solid fa-plus"></i> إضافة</button>
                     </div>
                 </div>
 
@@ -2329,6 +2534,7 @@
                             <label style="font-size:11px;color:var(--gray-color);display:block;margin-bottom:3px;">القسم</label>
                             <select id="newProdCat" class="form-input" style="padding:7px 10px;font-size:12px;">
                                 <option value="أكياس دراي فود">أكياس دراي فود</option>
+                                <option value="دراي فود سايب">دراي فود سايب (بالوزن)</option>
                                 <option value="أكل رطب (ويت فود)">أكل رطب (ويت فود)</option>
                                 <option value="رمل قطط">رمل قطط</option>
                                 <option value="مكافآت وتريتس">مكافآت وتريتس</option>
@@ -2656,12 +2862,12 @@
         function loadCart() { try { cart = JSON.parse(localStorage.getItem('petHouseCart')) || []; } catch(e) { cart = []; } updateCart(); }
         function saveCart() { localStorage.setItem('petHouseCart', JSON.stringify(cart)); }
 
-        function addItem(name, price) {
-            if (isOutOfStock(name)) {
-                alert(`عفواً، منتج "${name}" نفذت كميته حالياً وغير متوفر في المتجر.`);
+        function addItem(name, price, stockCheckName) {
+            if (isOutOfStock(stockCheckName || name)) {
+                alert(`عفواً، منتج "${stockCheckName || name}" نفذت كميته حالياً وغير متوفر في المتجر.`);
                 return;
             }
-            const liveProd = (typeof ALL_STORE_PRODUCTS !== 'undefined') ? ALL_STORE_PRODUCTS.find(p => p.name === name) : null;
+            const liveProd = (!stockCheckName && typeof ALL_STORE_PRODUCTS !== 'undefined') ? ALL_STORE_PRODUCTS.find(p => p.name === name) : null;
             const activePrice = (liveProd && liveProd.price) ? liveProd.price : price;
 
             const existing = cart.find(i => i.name === name && !i.isService);
@@ -2674,6 +2880,31 @@
             saveCart();
             updateCart();
             showToast(`تمت إضافة "${name}" إلى السلة 🛒`);
+        }
+
+        function selectLooseWeight(chipEl, weight, weightLabel) {
+            const card = chipEl.closest('.product-card');
+            if (!card) return;
+            card.querySelectorAll('.weight-chip').forEach(c => c.classList.remove('active'));
+            chipEl.classList.add('active');
+            card.setAttribute('data-weight', weight);
+            card.setAttribute('data-weight-label', weightLabel);
+            const unitPrice = parseFloat(card.getAttribute('data-unit-price')) || 0;
+            const total = Math.round(unitPrice * weight);
+            const priceDiv = card.querySelector('.product-price');
+            if (priceDiv) priceDiv.innerText = `${total} جنيه`;
+        }
+
+        function addLooseItem(btnEl) {
+            const card = btnEl.closest('.product-card');
+            if (!card) return;
+            const baseName = card.getAttribute('data-base-name') || '';
+            const weight = parseFloat(card.getAttribute('data-weight')) || 1;
+            const weightLabel = card.getAttribute('data-weight-label') || '1 كيلو';
+            const liveProd = (typeof ALL_STORE_PRODUCTS !== 'undefined') ? ALL_STORE_PRODUCTS.find(p => p.name === baseName) : null;
+            const unitPrice = (liveProd && liveProd.price) ? liveProd.price : (parseFloat(card.getAttribute('data-unit-price')) || 0);
+            const finalPrice = Math.round(unitPrice * weight);
+            addItem(`${baseName} (${weightLabel})`, finalPrice, baseName);
         }
 
         function changeQty(index, delta) {
@@ -3448,7 +3679,16 @@
             { id: 'prod_mylove_kitten_chicken', name: 'ماي لوف كيتن فراخ', category: 'أكل رطب (ويت فود)', price: 50, outOfStock: false, image: 'images/mylove-kitten-chicken.jpeg' },
             { id: 'prod_procat_kitten_tuna', name: 'برو كات كيتن تونة', category: 'أكل رطب (ويت فود)', price: 50, outOfStock: false, image: 'images/procat-kitten-tuna.jpeg' },
             { id: 'prod_tomi_salmon', name: 'تومي سلمون', category: 'أكل رطب (ويت فود)', price: 70, outOfStock: false, image: 'images/tomi-salmon.jpeg' },
-            { id: 'prod_procat_salmon_pouch', name: 'باوتش برو كات سلمون', category: 'أكل رطب (ويت فود)', price: 45, outOfStock: false, image: 'images/procat-salmon-pouch.webp' }
+            { id: 'prod_procat_salmon_pouch', name: 'باوتش برو كات سلمون', category: 'أكل رطب (ويت فود)', price: 45, outOfStock: false, image: 'images/procat-salmon-pouch.webp' },
+            // منتجات قسم الدراي فود السايب (سعر الكيلو)
+            { id: 'prod_loose_properf_kitten', name: 'دراي بروفورمانس كيتين سايب', category: 'دراي فود سايب', price: 250, outOfStock: false, image: 'images/properformance-kitten-loose.jfif' },
+            { id: 'prod_loose_properf_urinary', name: 'دراي بروفورمانس يوريناري سايب', category: 'دراي فود سايب', price: 280, outOfStock: false, image: 'images/properformance-urinary-loose.jfif' },
+            { id: 'prod_loose_bewi_sterilized', name: 'دراي بيوي ستراليزد سايب', category: 'دراي فود سايب', price: 300, outOfStock: false, image: 'images/bewi-sterilized-loose.webp' },
+            { id: 'prod_loose_chat_adult_chicken', name: 'دراي شات شات ادلت فراخ سايب', category: 'دراي فود سايب', price: 220, outOfStock: false, image: 'images/chatchat-adult-chicken-loose.jfif' },
+            { id: 'prod_loose_chat_sterilized_chicken', name: 'دراي شات شات استراليزد فراخ سايب', category: 'دراي فود سايب', price: 240, outOfStock: false, image: 'images/chatchat-sterilized-chicken-loose.jfif' },
+            { id: 'prod_loose_chat_kitten_chicken', name: 'دراي شات شات كيتين فراخ سايب', category: 'دراي فود سايب', price: 240, outOfStock: false, image: 'images/chatchat-kitten-chicken-loose.jfif' },
+            { id: 'prod_loose_chovy_sterilized', name: 'دراي شوفي استراليزد سايب', category: 'دراي فود سايب', price: 220, outOfStock: false, image: 'images/chovy-sterilized-loose.jpg' },
+            { id: 'prod_loose_chovy_kitten', name: 'دراي شوفي كيتين سايب', category: 'دراي فود سايب', price: 220, outOfStock: false, image: 'images/chovy-kitten-loose.jpg' }
         ];
 
         let ALL_STORE_PRODUCTS = JSON.parse(JSON.stringify(INITIAL_STORE_PRODUCTS));
@@ -3499,7 +3739,8 @@
             if (!isAdmin()) return;
             const p = ALL_STORE_PRODUCTS.find(x => x.id === pId);
             if (!p) return;
-            const val = prompt(`تعديل سعر منتج "${p.name}" (الجنيه):`, p.price);
+            const isLoose = (p.category || '').includes('سايب');
+            const val = prompt(`تعديل ${isLoose ? 'سعر الكيلو لمنتج' : 'سعر منتج'} "${p.name}" (الجنيه):`, p.price);
             if (val === null) return;
             const newPrice = parseFloat(val);
             if (isNaN(newPrice) || newPrice <= 0) {
@@ -3519,6 +3760,7 @@
         function getSectionTarget(cat) {
             if (!cat) return 'food';
             const c = cat.toString().toLowerCase();
+            if (c.includes('سايب') || c.includes('loose') || c.includes('وزن')) return 'loose';
             if (c.includes('دراي') || c.includes('dry') || c.includes('أكياس') || c.includes('طعام جاف')) return 'food';
             if (c.includes('رطب') || c.includes('wet') || c.includes('سوفت') || c.includes('طعام رطب')) return 'wet';
             if (c.includes('رمل') || c.includes('litter') || c.includes('ساند')) return 'litter';
@@ -3533,6 +3775,8 @@
             // حصر أسماء المنتجات الثابتة المكتوبة في ملف HTML
             const staticNames = new Set();
             document.querySelectorAll('.product-card:not([data-dynamic="true"])').forEach(c => {
+                const base = c.getAttribute('data-base-name');
+                if (base) staticNames.add(base.trim());
                 const btn = c.querySelector('.btn-action');
                 if (btn) {
                     const m = (btn.getAttribute('onclick') || '').match(/addItem\(\s*['"]([^'"]+)['"]/);
@@ -3554,7 +3798,8 @@
                 if (!grid) return;
 
                 const catStr = (p.category || p.cat || '');
-                const icon = catStr.includes('رمل') ? '🏖️' :
+                const icon = catStr.includes('سايب') ? '⚖️' :
+                             catStr.includes('رمل') ? '🏖️' :
                              catStr.includes('دراي') ? '🐱' :
                              catStr.includes('رطب') ? '🥫' :
                              (catStr.includes('عناي') || catStr.includes('عيناي') || catStr.includes('care')) ? '🧴' :
@@ -3567,22 +3812,48 @@
                     : `<div class="product-img" style="display:flex;align-items:center;justify-content:center;font-size:32px;background:var(--slot-bg);user-select:none;">${icon}</div>`;
 
                 const card = document.createElement('div');
-                card.className = 'product-card';
+                const isLoose = sec === 'loose';
+                card.className = isLoose ? 'product-card loose-product-card' : 'product-card';
                 card.setAttribute('data-name', `${p.name} ${catStr}`);
                 card.setAttribute('data-dynamic', 'true');
                 card.setAttribute('data-id', p.id);
 
-                card.innerHTML = `
-                    ${imgHtml}
-                    <div class="product-body">
-                        <div class="product-info">
-                            <h3>${p.name}</h3>
-                            <p>${p.category || p.cat || 'متوفر'}</p>
-                            <div class="product-price">${p.price} جنيه</div>
+                if (isLoose) {
+                    card.setAttribute('data-base-name', p.name);
+                    card.setAttribute('data-unit-price', p.price);
+                    card.setAttribute('data-weight', '1');
+                    card.setAttribute('data-weight-label', '1 كيلو');
+                    card.innerHTML = `
+                        ${imgHtml}
+                        <div class="product-body">
+                            <div class="product-info">
+                                <h3>${p.name}</h3>
+                                <p>سعر الكيلو <span class="kilo-rate">${p.price}</span> ج.م</p>
+                                <div class="weight-chips">
+                                    <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 0.5, 'نصف كيلو')">نصف كيلو</button>
+                                    <button type="button" class="weight-chip active" onclick="selectLooseWeight(this, 1, '1 كيلو')">1 كيلو</button>
+                                    <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 1.5, 'كيلو ونص')">كيلو ونص</button>
+                                    <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 2, '2 كيلو')">2 كيلو</button>
+                                    <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 3, '3 كيلو')">3 كيلو</button>
+                                </div>
+                                <div class="product-price">${p.price} جنيه</div>
+                            </div>
+                            <button class="btn-action" onclick="addLooseItem(this)"><i class="fa-solid fa-plus"></i> إضافة</button>
                         </div>
-                        <button class="btn-action" onclick="addItem('${p.name}', ${p.price})"><i class="fa-solid fa-plus"></i> إضافة</button>
-                    </div>
-                `;
+                    `;
+                } else {
+                    card.innerHTML = `
+                        ${imgHtml}
+                        <div class="product-body">
+                            <div class="product-info">
+                                <h3>${p.name}</h3>
+                                <p>${p.category || p.cat || 'متوفر'}</p>
+                                <div class="product-price">${p.price} جنيه</div>
+                            </div>
+                            <button class="btn-action" onclick="addItem('${p.name}', ${p.price})"><i class="fa-solid fa-plus"></i> إضافة</button>
+                        </div>
+                    `;
+                }
 
                 // وضع المنتج الجديد في بداية قائمة القسم
                 grid.insertBefore(card, grid.firstChild);
@@ -3601,22 +3872,36 @@
             document.querySelectorAll('.product-card').forEach(card => {
                 const btn = card.querySelector('.btn-action');
                 if (!btn) return;
-                const onclickAttr = btn.getAttribute('onclick') || '';
-                const match = onclickAttr.match(/addItem\(\s*['"]([^'"]+)['"]/);
-                if (!match) return;
-                const pName = match[1];
+                const isLooseCard = card.classList.contains('loose-product-card');
+                let pName = card.getAttribute('data-base-name');
+                if (!pName) {
+                    const onclickAttr = btn.getAttribute('onclick') || '';
+                    const match = onclickAttr.match(/addItem\(\s*['"]([^'"]+)['"]/);
+                    if (!match) return;
+                    pName = match[1];
+                }
 
                 const product = ALL_STORE_PRODUCTS.find(x => x.name === pName || x.id === pName);
                 if (!product) return;
 
                 // تحديث السعر الظاهر على الكارت
                 const priceDiv = card.querySelector('.product-price');
-                if (priceDiv && product.price) {
-                    priceDiv.innerText = `${product.price} جنيه`;
-                }
-                // تحديث زر الإضافة بالسعر الحالي
-                if (product.price) {
-                    btn.setAttribute('onclick', `addItem('${product.name}', ${product.price})`);
+                if (isLooseCard) {
+                    if (product.price) {
+                        card.setAttribute('data-unit-price', product.price);
+                        const kiloSpan = card.querySelector('.kilo-rate');
+                        if (kiloSpan) kiloSpan.innerText = product.price;
+                        const activeWeight = parseFloat(card.getAttribute('data-weight')) || 1;
+                        if (priceDiv) priceDiv.innerText = `${Math.round(product.price * activeWeight)} جنيه`;
+                    }
+                } else {
+                    if (priceDiv && product.price) {
+                        priceDiv.innerText = `${product.price} جنيه`;
+                    }
+                    // تحديث زر الإضافة بالسعر الحالي
+                    if (product.price) {
+                        btn.setAttribute('onclick', `addItem('${product.name}', ${product.price})`);
+                    }
                 }
 
                 const out = !!product.outOfStock;
@@ -3952,11 +4237,13 @@
             filtered.forEach(p => {
                 const isOut = !!p.outOfStock;
                 const catStr = (p.category || p.cat || '');
-                const icon = catStr.includes('رمل') ? '🏖️' :
+                const icon = catStr.includes('سايب') ? '⚖️' :
+                             catStr.includes('رمل') ? '🏖️' :
                              catStr.includes('دراي') ? '🐱' :
                              catStr.includes('رطب') ? '🥫' :
                              (catStr.includes('عناي') || catStr.includes('عيناي') || catStr.includes('care')) ? '🧴' :
                              catStr.includes('مكافآت') ? '🍖' : '📦';
+                const priceSuffix = catStr.includes('سايب') ? ' ج.م / كجم' : ' ج.م';
                 const imgSrc = p.image || p.img || '';
                 const safeSrc = imgSrc ? (imgSrc.startsWith('http') || imgSrc.startsWith('data:') ? imgSrc : encodeURI(imgSrc)) : '';
                 const thumbHtml = safeSrc
@@ -3974,7 +4261,7 @@
                                 </div>
                                 <div style="font-size:11.5px;color:var(--gray-color);display:flex;align-items:center;gap:6px;margin-top:2px;">
                                     <span>${catStr || 'عام'}</span> • 
-                                    <button type="button" onclick="adminEditPrice('${p.id}')" style="background:rgba(39,174,96,0.1);border:1px dashed var(--accent-color);color:var(--accent-color);padding:2px 7px;border-radius:6px;cursor:pointer;font-weight:bold;font-size:11px;" title="اضغط لتعديل السعر"><i class="fa-solid fa-pen-to-square"></i> ${p.price} ج.م</button>
+                                    <button type="button" onclick="adminEditPrice('${p.id}')" style="background:rgba(39,174,96,0.1);border:1px dashed var(--accent-color);color:var(--accent-color);padding:2px 7px;border-radius:6px;cursor:pointer;font-weight:bold;font-size:11px;" title="اضغط لتعديل السعر"><i class="fa-solid fa-pen-to-square"></i> ${p.price}${priceSuffix}</button>
                                 </div>
                             </div>
                         </div>
