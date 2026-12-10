@@ -243,44 +243,67 @@
         body.dark-mode .filter-chip.active { background: #2563eb; border-color: #2563eb; color: #ffffff; }
         body.dark-mode .filter-chip:hover { border-color: #3b82f6; }
 
-        /* Weight Selector Chips for Loose Dry Food */
-        .weight-chips {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 5px;
+        /* Weight Stepper for Loose Dry Food */
+        .weight-stepper {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--slot-bg);
+            border: 1.5px solid var(--border-color);
+            border-radius: 10px;
+            padding: 4px 6px;
             margin: 6px 0 8px 0;
         }
-        .weight-chip {
-            padding: 4px 9px;
-            border-radius: 8px;
-            border: 1px solid var(--border-color);
-            background: var(--slot-bg);
-            color: var(--text-color);
-            font-size: 11px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.15s ease;
-            font-family: inherit;
-        }
-        .weight-chip:hover {
-            border-color: var(--accent-color);
-            color: var(--accent-color);
-        }
-        .weight-chip.active {
+        .weight-step-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 7px;
+            border: none;
             background: var(--accent-color);
-            color: #ffffff !important;
-            border-color: var(--accent-color);
-            box-shadow: 0 2px 6px rgba(39, 174, 96, 0.25);
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s ease;
+            line-height: 1;
         }
-        body.dark-mode .weight-chip:hover {
-            border-color: #3b82f6;
-            color: #60a5fa;
+        .weight-step-btn:hover:not(:disabled) {
+            background: var(--accent-hover);
+            transform: scale(1.06);
         }
-        body.dark-mode .weight-chip.active {
+        .weight-step-btn:disabled {
+            background: var(--border-color);
+            color: var(--gray-color);
+            opacity: 0.55;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .weight-step-display {
+            min-width: 86px;
+            text-align: center;
+            font-size: 12.5px;
+            font-weight: 800;
+            color: var(--primary-color);
+            padding: 0 4px;
+            user-select: none;
+        }
+        body.dark-mode .weight-stepper {
+            background: var(--slot-bg);
+            border-color: var(--border-color);
+        }
+        body.dark-mode .weight-step-btn {
             background: #2563eb;
-            color: #ffffff !important;
-            border-color: #2563eb;
-            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+            color: #ffffff;
+        }
+        body.dark-mode .weight-step-btn:hover:not(:disabled) {
+            background: #1d4ed8;
+        }
+        body.dark-mode .weight-step-btn:disabled {
+            background: rgba(255, 255, 255, 0.08);
+            color: #64748b;
         }
 
         /* Button & Toggle Styles for Light & Dark Mode */
@@ -1242,157 +1265,141 @@
             <div class="section-title"><span>دراي فود سايب (اختار الوزن المناسب)</span><i class="fa-solid fa-scale-balanced" style="color:var(--accent-color);"></i></div>
             <div class="grooming-notice" style="margin-bottom:12px;">
                 <i class="fa-solid fa-weight-hanging"></i>
-                <div>تقدر تختار الوزن المطلوب (<strong>نصف كيلو</strong>، <strong>1 كيلو</strong>، <strong>كيلو ونص</strong>، <strong>2 كيلو</strong> أو <strong>3 كيلو</strong>) وهيتحسب السعر تلقائياً!</div>
+                <div>تقدر تحدد الوزن اللي محتاجه بالضبط (بزيادة نصف كيلو في كل ضغطة) وهيتحسب السعر تلقائياً</div>
             </div>
             <div class="grid">
 
-                <div class="product-card loose-product-card" data-base-name="دراي بروفورمانس كيتين سايب" data-unit-price="250" data-weight="1" data-weight-label="1 كيلو" data-name="دراي بروفورمانس كيتين سايب Pro Performance Kitten دراي فود سايب">
+                <div class="product-card loose-product-card" data-base-name="دراي بروفورمانس كيتين سايب" data-unit-price="250" data-weight="0.5" data-weight-label="نصف كيلو" data-name="دراي بروفورمانس كيتين سايب Pro Performance Kitten دراي فود سايب">
                     <img class="product-img" src="images/properformance-kitten-loose.jfif" alt="دراي بروفورمانس كيتين سايب" onerror="this.onerror=null;this.src=encodeURI('بضاعه موقع/دراي بروبرفورمنس كيتين سايب.jfif');">
                     <div class="product-body">
                         <div class="product-info">
                             <h3>دراي بروفورمانس كيتين سايب</h3>
                             <p>للكيتن سايب • سعر الكيلو <span class="kilo-rate">250</span> ج.م</p>
-                            <div class="weight-chips">
-                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 0.5, 'نصف كيلو')">نصف كيلو</button>
-                                <button type="button" class="weight-chip active" onclick="selectLooseWeight(this, 1, '1 كيلو')">1 كيلو</button>
-                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 1.5, 'كيلو ونص')">كيلو ونص</button>
-                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 2, '2 كيلو')">2 كيلو</button>
-                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 3, '3 كيلو')">3 كيلو</button>
+                            <div class="weight-stepper">
+                                <button type="button" class="weight-step-btn weight-minus-btn" onclick="stepLooseWeight(this, -0.5)" disabled aria-label="إنقاص نصف كيلو"><i class="fa-solid fa-minus"></i></button>
+                                <span class="weight-step-display">نصف كيلو</span>
+                                <button type="button" class="weight-step-btn weight-plus-btn" onclick="stepLooseWeight(this, 0.5)" aria-label="زيادة نصف كيلو"><i class="fa-solid fa-plus"></i></button>
                             </div>
-                            <div class="product-price">250 جنيه</div>
+                            <div class="product-price">125 جنيه</div>
                         </div>
                         <button class="btn-action" onclick="addLooseItem(this)"><i class="fa-solid fa-plus"></i> إضافة</button>
                     </div>
                 </div>
 
-                <div class="product-card loose-product-card" data-base-name="دراي بروفورمانس يوريناري سايب" data-unit-price="280" data-weight="1" data-weight-label="1 كيلو" data-name="دراي بروفورمانس يوريناري سايب Pro Performance Urinary دراي فود سايب">
+                <div class="product-card loose-product-card" data-base-name="دراي بروفورمانس يوريناري سايب" data-unit-price="280" data-weight="0.5" data-weight-label="نصف كيلو" data-name="دراي بروفورمانس يوريناري سايب Pro Performance Urinary دراي فود سايب">
                     <img class="product-img" src="images/properformance-urinary-loose.jfif" alt="دراي بروفورمانس يوريناري سايب" onerror="this.onerror=null;this.src=encodeURI('بضاعه موقع/دراي بروبرفورمنس يورنري سايب.jfif');">
                     <div class="product-body">
                         <div class="product-info">
                             <h3>دراي بروفورمانس يوريناري سايب</h3>
                             <p>لصحة المسالك البولية • سعر الكيلو <span class="kilo-rate">280</span> ج.م</p>
-                            <div class="weight-chips">
-                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 0.5, 'نصف كيلو')">نصف كيلو</button>
-                                <button type="button" class="weight-chip active" onclick="selectLooseWeight(this, 1, '1 كيلو')">1 كيلو</button>
-                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 1.5, 'كيلو ونص')">كيلو ونص</button>
-                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 2, '2 كيلو')">2 كيلو</button>
-                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 3, '3 كيلو')">3 كيلو</button>
+                            <div class="weight-stepper">
+                                <button type="button" class="weight-step-btn weight-minus-btn" onclick="stepLooseWeight(this, -0.5)" disabled aria-label="إنقاص نصف كيلو"><i class="fa-solid fa-minus"></i></button>
+                                <span class="weight-step-display">نصف كيلو</span>
+                                <button type="button" class="weight-step-btn weight-plus-btn" onclick="stepLooseWeight(this, 0.5)" aria-label="زيادة نصف كيلو"><i class="fa-solid fa-plus"></i></button>
                             </div>
-                            <div class="product-price">280 جنيه</div>
+                            <div class="product-price">140 جنيه</div>
                         </div>
                         <button class="btn-action" onclick="addLooseItem(this)"><i class="fa-solid fa-plus"></i> إضافة</button>
                     </div>
                 </div>
 
-                <div class="product-card loose-product-card" data-base-name="دراي بيوي ستراليزد سايب" data-unit-price="300" data-weight="1" data-weight-label="1 كيلو" data-name="دراي بيوي ستراليزد سايب Bewi Sterilized معقمة دراي فود سايب">
+                <div class="product-card loose-product-card" data-base-name="دراي بيوي ستراليزد سايب" data-unit-price="300" data-weight="0.5" data-weight-label="نصف كيلو" data-name="دراي بيوي ستراليزد سايب Bewi Sterilized معقمة دراي فود سايب">
                     <img class="product-img" src="images/bewi-sterilized-loose.webp" alt="دراي بيوي ستراليزد سايب" onerror="this.onerror=null;this.src=encodeURI('بضاعه موقع/دراي بيوي استراليزد سايب.webp');">
                     <div class="product-body">
                         <div class="product-info">
                             <h3>دراي بيوي ستراليزد سايب</h3>
                             <p>للقطط المعقمة سايب • سعر الكيلو <span class="kilo-rate">300</span> ج.م</p>
-                            <div class="weight-chips">
-                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 0.5, 'نصف كيلو')">نصف كيلو</button>
-                                <button type="button" class="weight-chip active" onclick="selectLooseWeight(this, 1, '1 كيلو')">1 كيلو</button>
-                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 1.5, 'كيلو ونص')">كيلو ونص</button>
-                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 2, '2 كيلو')">2 كيلو</button>
-                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 3, '3 كيلو')">3 كيلو</button>
+                            <div class="weight-stepper">
+                                <button type="button" class="weight-step-btn weight-minus-btn" onclick="stepLooseWeight(this, -0.5)" disabled aria-label="إنقاص نصف كيلو"><i class="fa-solid fa-minus"></i></button>
+                                <span class="weight-step-display">نصف كيلو</span>
+                                <button type="button" class="weight-step-btn weight-plus-btn" onclick="stepLooseWeight(this, 0.5)" aria-label="زيادة نصف كيلو"><i class="fa-solid fa-plus"></i></button>
                             </div>
-                            <div class="product-price">300 جنيه</div>
+                            <div class="product-price">150 جنيه</div>
                         </div>
                         <button class="btn-action" onclick="addLooseItem(this)"><i class="fa-solid fa-plus"></i> إضافة</button>
                     </div>
                 </div>
 
-                <div class="product-card loose-product-card" data-base-name="دراي شات شات ادلت فراخ سايب" data-unit-price="220" data-weight="1" data-weight-label="1 كيلو" data-name="دراي شات شات ادلت فراخ سايب Chat Chat Adult Chicken دجاج دراي فود سايب">
+                <div class="product-card loose-product-card" data-base-name="دراي شات شات ادلت فراخ سايب" data-unit-price="220" data-weight="0.5" data-weight-label="نصف كيلو" data-name="دراي شات شات ادلت فراخ سايب Chat Chat Adult Chicken دجاج دراي فود سايب">
                     <img class="product-img" src="images/chatchat-adult-chicken-loose.jfif" alt="دراي شات شات ادلت فراخ سايب" onerror="this.onerror=null;this.src=encodeURI('بضاعه موقع/دراي شات شات ادلت فراخ سايب.jfif');">
                     <div class="product-body">
                         <div class="product-info">
                             <h3>دراي شات شات ادلت فراخ سايب</h3>
                             <p>للبالغين بالدجاج • سعر الكيلو <span class="kilo-rate">220</span> ج.م</p>
-                            <div class="weight-chips">
-                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 0.5, 'نصف كيلو')">نصف كيلو</button>
-                                <button type="button" class="weight-chip active" onclick="selectLooseWeight(this, 1, '1 كيلو')">1 كيلو</button>
-                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 1.5, 'كيلو ونص')">كيلو ونص</button>
-                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 2, '2 كيلو')">2 كيلو</button>
-                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 3, '3 كيلو')">3 كيلو</button>
+                            <div class="weight-stepper">
+                                <button type="button" class="weight-step-btn weight-minus-btn" onclick="stepLooseWeight(this, -0.5)" disabled aria-label="إنقاص نصف كيلو"><i class="fa-solid fa-minus"></i></button>
+                                <span class="weight-step-display">نصف كيلو</span>
+                                <button type="button" class="weight-step-btn weight-plus-btn" onclick="stepLooseWeight(this, 0.5)" aria-label="زيادة نصف كيلو"><i class="fa-solid fa-plus"></i></button>
                             </div>
-                            <div class="product-price">220 جنيه</div>
+                            <div class="product-price">110 جنيه</div>
                         </div>
                         <button class="btn-action" onclick="addLooseItem(this)"><i class="fa-solid fa-plus"></i> إضافة</button>
                     </div>
                 </div>
 
-                <div class="product-card loose-product-card" data-base-name="دراي شات شات استراليزد فراخ سايب" data-unit-price="240" data-weight="1" data-weight-label="1 كيلو" data-name="دراي شات شات استراليزد فراخ سايب Chat Chat Sterilized Chicken دجاج معقمة دراي فود سايب">
+                <div class="product-card loose-product-card" data-base-name="دراي شات شات استراليزد فراخ سايب" data-unit-price="240" data-weight="0.5" data-weight-label="نصف كيلو" data-name="دراي شات شات استراليزد فراخ سايب Chat Chat Sterilized Chicken دجاج معقمة دراي فود سايب">
                     <img class="product-img" src="images/chatchat-sterilized-chicken-loose.jfif" alt="دراي شات شات استراليزد فراخ سايب" onerror="this.onerror=null;this.src=encodeURI('بضاعه موقع/دراي شات شات استراليزد فراخ سايب.jfif');">
                     <div class="product-body">
                         <div class="product-info">
                             <h3>دراي شات شات استراليزد فراخ سايب</h3>
                             <p>للقطط المعقمة بالدجاج • سعر الكيلو <span class="kilo-rate">240</span> ج.م</p>
-                            <div class="weight-chips">
-                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 0.5, 'نصف كيلو')">نصف كيلو</button>
-                                <button type="button" class="weight-chip active" onclick="selectLooseWeight(this, 1, '1 كيلو')">1 كيلو</button>
-                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 1.5, 'كيلو ونص')">كيلو ونص</button>
-                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 2, '2 كيلو')">2 كيلو</button>
-                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 3, '3 كيلو')">3 كيلو</button>
+                            <div class="weight-stepper">
+                                <button type="button" class="weight-step-btn weight-minus-btn" onclick="stepLooseWeight(this, -0.5)" disabled aria-label="إنقاص نصف كيلو"><i class="fa-solid fa-minus"></i></button>
+                                <span class="weight-step-display">نصف كيلو</span>
+                                <button type="button" class="weight-step-btn weight-plus-btn" onclick="stepLooseWeight(this, 0.5)" aria-label="زيادة نصف كيلو"><i class="fa-solid fa-plus"></i></button>
                             </div>
-                            <div class="product-price">240 جنيه</div>
+                            <div class="product-price">120 جنيه</div>
                         </div>
                         <button class="btn-action" onclick="addLooseItem(this)"><i class="fa-solid fa-plus"></i> إضافة</button>
                     </div>
                 </div>
 
-                <div class="product-card loose-product-card" data-base-name="دراي شات شات كيتين فراخ سايب" data-unit-price="240" data-weight="1" data-weight-label="1 كيلو" data-name="دراي شات شات كيتين فراخ سايب Chat Chat Kitten Chicken دجاج كيتن دراي فود سايب">
+                <div class="product-card loose-product-card" data-base-name="دراي شات شات كيتين فراخ سايب" data-unit-price="240" data-weight="0.5" data-weight-label="نصف كيلو" data-name="دراي شات شات كيتين فراخ سايب Chat Chat Kitten Chicken دجاج كيتن دراي فود سايب">
                     <img class="product-img" src="images/chatchat-kitten-chicken-loose.jfif" alt="دراي شات شات كيتين فراخ سايب" onerror="this.onerror=null;this.src=encodeURI('بضاعه موقع/دراي شات شات كيتين فراخ سايب.jfif');">
                     <div class="product-body">
                         <div class="product-info">
                             <h3>دراي شات شات كيتين فراخ سايب</h3>
                             <p>للكيتن بالدجاج • سعر الكيلو <span class="kilo-rate">240</span> ج.م</p>
-                            <div class="weight-chips">
-                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 0.5, 'نصف كيلو')">نصف كيلو</button>
-                                <button type="button" class="weight-chip active" onclick="selectLooseWeight(this, 1, '1 كيلو')">1 كيلو</button>
-                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 1.5, 'كيلو ونص')">كيلو ونص</button>
-                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 2, '2 كيلو')">2 كيلو</button>
-                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 3, '3 كيلو')">3 كيلو</button>
+                            <div class="weight-stepper">
+                                <button type="button" class="weight-step-btn weight-minus-btn" onclick="stepLooseWeight(this, -0.5)" disabled aria-label="إنقاص نصف كيلو"><i class="fa-solid fa-minus"></i></button>
+                                <span class="weight-step-display">نصف كيلو</span>
+                                <button type="button" class="weight-step-btn weight-plus-btn" onclick="stepLooseWeight(this, 0.5)" aria-label="زيادة نصف كيلو"><i class="fa-solid fa-plus"></i></button>
                             </div>
-                            <div class="product-price">240 جنيه</div>
+                            <div class="product-price">120 جنيه</div>
                         </div>
                         <button class="btn-action" onclick="addLooseItem(this)"><i class="fa-solid fa-plus"></i> إضافة</button>
                     </div>
                 </div>
 
-                <div class="product-card loose-product-card" data-base-name="دراي شوفي استراليزد سايب" data-unit-price="220" data-weight="1" data-weight-label="1 كيلو" data-name="دراي شوفي استراليزد سايب Chovy Sterilized معقمة دراي فود سايب">
+                <div class="product-card loose-product-card" data-base-name="دراي شوفي استراليزد سايب" data-unit-price="220" data-weight="0.5" data-weight-label="نصف كيلو" data-name="دراي شوفي استراليزد سايب Chovy Sterilized معقمة دراي فود سايب">
                     <img class="product-img" src="images/chovy-sterilized-loose.jpg" alt="دراي شوفي استراليزد سايب" onerror="this.onerror=null;this.src=encodeURI('بضاعه موقع/دراي شوفي استراليزد سايب.jpg');">
                     <div class="product-body">
                         <div class="product-info">
                             <h3>دراي شوفي استراليزد سايب</h3>
                             <p>للقطط المعقمة • سعر الكيلو <span class="kilo-rate">220</span> ج.م</p>
-                            <div class="weight-chips">
-                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 0.5, 'نصف كيلو')">نصف كيلو</button>
-                                <button type="button" class="weight-chip active" onclick="selectLooseWeight(this, 1, '1 كيلو')">1 كيلو</button>
-                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 1.5, 'كيلو ونص')">كيلو ونص</button>
-                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 2, '2 كيلو')">2 كيلو</button>
-                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 3, '3 كيلو')">3 كيلو</button>
+                            <div class="weight-stepper">
+                                <button type="button" class="weight-step-btn weight-minus-btn" onclick="stepLooseWeight(this, -0.5)" disabled aria-label="إنقاص نصف كيلو"><i class="fa-solid fa-minus"></i></button>
+                                <span class="weight-step-display">نصف كيلو</span>
+                                <button type="button" class="weight-step-btn weight-plus-btn" onclick="stepLooseWeight(this, 0.5)" aria-label="زيادة نصف كيلو"><i class="fa-solid fa-plus"></i></button>
                             </div>
-                            <div class="product-price">220 جنيه</div>
+                            <div class="product-price">110 جنيه</div>
                         </div>
                         <button class="btn-action" onclick="addLooseItem(this)"><i class="fa-solid fa-plus"></i> إضافة</button>
                     </div>
                 </div>
 
-                <div class="product-card loose-product-card" data-base-name="دراي شوفي كيتين سايب" data-unit-price="220" data-weight="1" data-weight-label="1 كيلو" data-name="دراي شوفي كيتين سايب Chovy Kitten كيتن دراي فود سايب">
+                <div class="product-card loose-product-card" data-base-name="دراي شوفي كيتين سايب" data-unit-price="220" data-weight="0.5" data-weight-label="نصف كيلو" data-name="دراي شوفي كيتين سايب Chovy Kitten كيتن دراي فود سايب">
                     <img class="product-img" src="images/chovy-kitten-loose.jpg" alt="دراي شوفي كيتين سايب" onerror="this.onerror=null;this.src=encodeURI('بضاعه موقع/دراي شوفي كيتين سايب.jpg');">
                     <div class="product-body">
                         <div class="product-info">
                             <h3>دراي شوفي كيتين سايب</h3>
                             <p>للقطط الصغيرة (كيتن) • سعر الكيلو <span class="kilo-rate">220</span> ج.م</p>
-                            <div class="weight-chips">
-                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 0.5, 'نصف كيلو')">نصف كيلو</button>
-                                <button type="button" class="weight-chip active" onclick="selectLooseWeight(this, 1, '1 كيلو')">1 كيلو</button>
-                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 1.5, 'كيلو ونص')">كيلو ونص</button>
-                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 2, '2 كيلو')">2 كيلو</button>
-                                <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 3, '3 كيلو')">3 كيلو</button>
+                            <div class="weight-stepper">
+                                <button type="button" class="weight-step-btn weight-minus-btn" onclick="stepLooseWeight(this, -0.5)" disabled aria-label="إنقاص نصف كيلو"><i class="fa-solid fa-minus"></i></button>
+                                <span class="weight-step-display">نصف كيلو</span>
+                                <button type="button" class="weight-step-btn weight-plus-btn" onclick="stepLooseWeight(this, 0.5)" aria-label="زيادة نصف كيلو"><i class="fa-solid fa-plus"></i></button>
                             </div>
-                            <div class="product-price">220 جنيه</div>
+                            <div class="product-price">110 جنيه</div>
                         </div>
                         <button class="btn-action" onclick="addLooseItem(this)"><i class="fa-solid fa-plus"></i> إضافة</button>
                     </div>
@@ -2882,15 +2889,35 @@
             showToast(`تمت إضافة "${name}" إلى السلة 🛒`);
         }
 
-        function selectLooseWeight(chipEl, weight, weightLabel) {
-            const card = chipEl.closest('.product-card');
+        function formatLooseWeightLabel(weight) {
+            const w = Math.round(weight * 10) / 10;
+            if (w <= 0.5) return 'نصف كيلو';
+            if (w === 1) return '1 كيلو';
+            if (w === 1.5) return 'كيلو ونص';
+            if (Math.abs((w % 1) - 0.5) < 0.05) {
+                return `${Math.floor(w)} كيلو ونص`;
+            }
+            return `${w} كيلو`;
+        }
+
+        function stepLooseWeight(btnEl, delta) {
+            const card = btnEl.closest('.product-card');
             if (!card) return;
-            card.querySelectorAll('.weight-chip').forEach(c => c.classList.remove('active'));
-            chipEl.classList.add('active');
-            card.setAttribute('data-weight', weight);
-            card.setAttribute('data-weight-label', weightLabel);
+            const current = parseFloat(card.getAttribute('data-weight')) || 0.5;
+            const nextWeight = Math.max(0.5, Math.round((current + delta) * 10) / 10);
+            const label = formatLooseWeightLabel(nextWeight);
+
+            card.setAttribute('data-weight', nextWeight);
+            card.setAttribute('data-weight-label', label);
+
+            const displayEl = card.querySelector('.weight-step-display');
+            if (displayEl) displayEl.innerText = label;
+
+            const minusBtn = card.querySelector('.weight-minus-btn');
+            if (minusBtn) minusBtn.disabled = (nextWeight <= 0.5);
+
             const unitPrice = parseFloat(card.getAttribute('data-unit-price')) || 0;
-            const total = Math.round(unitPrice * weight);
+            const total = Math.round(unitPrice * nextWeight);
             const priceDiv = card.querySelector('.product-price');
             if (priceDiv) priceDiv.innerText = `${total} جنيه`;
         }
@@ -2899,8 +2926,8 @@
             const card = btnEl.closest('.product-card');
             if (!card) return;
             const baseName = card.getAttribute('data-base-name') || '';
-            const weight = parseFloat(card.getAttribute('data-weight')) || 1;
-            const weightLabel = card.getAttribute('data-weight-label') || '1 كيلو';
+            const weight = parseFloat(card.getAttribute('data-weight')) || 0.5;
+            const weightLabel = card.getAttribute('data-weight-label') || formatLooseWeightLabel(weight);
             const liveProd = (typeof ALL_STORE_PRODUCTS !== 'undefined') ? ALL_STORE_PRODUCTS.find(p => p.name === baseName) : null;
             const unitPrice = (liveProd && liveProd.price) ? liveProd.price : (parseFloat(card.getAttribute('data-unit-price')) || 0);
             const finalPrice = Math.round(unitPrice * weight);
@@ -3821,22 +3848,21 @@
                 if (isLoose) {
                     card.setAttribute('data-base-name', p.name);
                     card.setAttribute('data-unit-price', p.price);
-                    card.setAttribute('data-weight', '1');
-                    card.setAttribute('data-weight-label', '1 كيلو');
+                    card.setAttribute('data-weight', '0.5');
+                    card.setAttribute('data-weight-label', 'نصف كيلو');
+                    const halfPrice = Math.round((parseFloat(p.price) || 0) * 0.5);
                     card.innerHTML = `
                         ${imgHtml}
                         <div class="product-body">
                             <div class="product-info">
                                 <h3>${p.name}</h3>
                                 <p>سعر الكيلو <span class="kilo-rate">${p.price}</span> ج.م</p>
-                                <div class="weight-chips">
-                                    <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 0.5, 'نصف كيلو')">نصف كيلو</button>
-                                    <button type="button" class="weight-chip active" onclick="selectLooseWeight(this, 1, '1 كيلو')">1 كيلو</button>
-                                    <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 1.5, 'كيلو ونص')">كيلو ونص</button>
-                                    <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 2, '2 كيلو')">2 كيلو</button>
-                                    <button type="button" class="weight-chip" onclick="selectLooseWeight(this, 3, '3 كيلو')">3 كيلو</button>
+                                <div class="weight-stepper">
+                                    <button type="button" class="weight-step-btn weight-minus-btn" onclick="stepLooseWeight(this, -0.5)" disabled aria-label="إنقاص نصف كيلو"><i class="fa-solid fa-minus"></i></button>
+                                    <span class="weight-step-display">نصف كيلو</span>
+                                    <button type="button" class="weight-step-btn weight-plus-btn" onclick="stepLooseWeight(this, 0.5)" aria-label="زيادة نصف كيلو"><i class="fa-solid fa-plus"></i></button>
                                 </div>
-                                <div class="product-price">${p.price} جنيه</div>
+                                <div class="product-price">${halfPrice} جنيه</div>
                             </div>
                             <button class="btn-action" onclick="addLooseItem(this)"><i class="fa-solid fa-plus"></i> إضافة</button>
                         </div>
@@ -3891,7 +3917,7 @@
                         card.setAttribute('data-unit-price', product.price);
                         const kiloSpan = card.querySelector('.kilo-rate');
                         if (kiloSpan) kiloSpan.innerText = product.price;
-                        const activeWeight = parseFloat(card.getAttribute('data-weight')) || 1;
+                        const activeWeight = parseFloat(card.getAttribute('data-weight')) || 0.5;
                         if (priceDiv) priceDiv.innerText = `${Math.round(product.price * activeWeight)} جنيه`;
                     }
                 } else {
